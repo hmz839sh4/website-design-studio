@@ -1,0 +1,252 @@
+{
+  "$description": "Corvane console, a fictional two-theme product. Example input for tokens-to-css.mjs. Plain $value is the light theme; dark overrides sit in $extensions[\"studio.modes\"].",
+  "primitive": {
+    "color": {
+      "$type": "color",
+      "white": { "$value": { "colorSpace": "oklch", "components": [1, 0, 0], "hex": "#ffffff" } },
+      "graphite": {
+        "50": { "$value": { "colorSpace": "oklch", "components": [0.985, 0.003, 255], "hex": "#f9fafc" } },
+        "100": { "$value": { "colorSpace": "oklch", "components": [0.96, 0.005, 255], "hex": "#eff2f5" } },
+        "200": { "$value": { "colorSpace": "oklch", "components": [0.91, 0.008, 255], "hex": "#dee2e7" } },
+        "300": { "$value": { "colorSpace": "oklch", "components": [0.83, 0.01, 255], "hex": "#c3c8ce" } },
+        "500": { "$value": { "colorSpace": "oklch", "components": [0.62, 0.015, 255], "hex": "#80878f" } },
+        "600": { "$value": { "colorSpace": "oklch", "components": [0.5, 0.015, 255], "hex": "#5e646c" } },
+        "800": { "$value": { "colorSpace": "oklch", "components": [0.28, 0.012, 255], "hex": "#25292f" } },
+        "900": { "$value": { "colorSpace": "oklch", "components": [0.21, 0.01, 255], "hex": "#15191d" } },
+        "950": { "$value": { "colorSpace": "oklch", "components": [0.16, 0.008, 255], "hex": "#0b0d11" } }
+      },
+      "viridian": {
+        "300": { "$value": { "colorSpace": "oklch", "components": [0.82, 0.1, 175], "hex": "#78dac0" } },
+        "400": { "$value": { "colorSpace": "oklch", "components": [0.74, 0.12, 175], "hex": "#42c3a6" } },
+        "600": { "$value": { "colorSpace": "oklch", "components": [0.52, 0.09, 175], "hex": "#1b7a66" } },
+        "700": { "$value": { "colorSpace": "oklch", "components": [0.44, 0.075, 175], "hex": "#166050" } }
+      },
+      "red": {
+        "400": { "$value": { "colorSpace": "oklch", "components": [0.72, 0.16, 25], "hex": "#f97770" } },
+        "600": { "$value": { "colorSpace": "oklch", "components": [0.53, 0.19, 25], "hex": "#c2272d" } }
+      },
+      "shade": {
+        "soft": { "$value": { "colorSpace": "oklch", "components": [0.21, 0.01, 255], "alpha": 0.12 } },
+        "deep": { "$value": { "colorSpace": "oklch", "components": [0, 0, 0], "alpha": 0.5 } }
+      }
+    },
+    "space": {
+      "$type": "dimension",
+      "$description": "Multiples of 0.25rem. The name is the multiplier, so space.4 is 1rem.",
+      "1": { "$value": { "value": 0.25, "unit": "rem" } },
+      "2": { "$value": { "value": 0.5, "unit": "rem" } },
+      "3": { "$value": { "value": 0.75, "unit": "rem" } },
+      "4": { "$value": { "value": 1, "unit": "rem" } },
+      "6": { "$value": { "value": 1.5, "unit": "rem" } },
+      "8": { "$value": { "value": 2, "unit": "rem" } },
+      "12": { "$value": { "value": 3, "unit": "rem" } }
+    },
+    "radius": {
+      "$type": "dimension",
+      "sm": { "$value": { "value": 2, "unit": "px" } },
+      "md": { "$value": { "value": 6, "unit": "px" } }
+    },
+    "font": {
+      "family": {
+        "$type": "fontFamily",
+        "sans": { "$value": ["IBM Plex Sans", "system-ui", "sans-serif"] },
+        "mono": { "$value": ["IBM Plex Mono", "ui-monospace", "monospace"] }
+      },
+      "size": {
+        "$type": "dimension",
+        "12": { "$value": { "value": 0.75, "unit": "rem" } },
+        "14": { "$value": { "value": 0.875, "unit": "rem" } },
+        "16": { "$value": { "value": 1, "unit": "rem" } },
+        "20": { "$value": { "value": 1.25, "unit": "rem" } },
+        "28": { "$value": { "value": 1.75, "unit": "rem" } }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "regular": { "$value": 400 },
+        "medium": { "$value": 500 },
+        "semibold": { "$value": 600 }
+      },
+      "leading": {
+        "$type": "number",
+        "tight": { "$value": 1.2 },
+        "normal": { "$value": 1.5 }
+      }
+    },
+    "duration": {
+      "$type": "duration",
+      "fast": { "$value": { "value": 120, "unit": "ms" } },
+      "none": { "$value": { "value": 0, "unit": "ms" } }
+    },
+    "ease": {
+      "$type": "cubicBezier",
+      "out": { "$value": [0.2, 0, 0, 1] }
+    }
+  },
+  "semantic": {
+    "color": {
+      "$type": "color",
+      "surface": {
+        "default": {
+          "$value": "{primitive.color.graphite.50}",
+          "$description": "Page background.",
+          "$extensions": { "studio.modes": { "dark": "{primitive.color.graphite.950}" } }
+        },
+        "raised": {
+          "$value": "{primitive.color.white}",
+          "$description": "Cards, popovers, table headers.",
+          "$extensions": { "studio.modes": { "dark": "{primitive.color.graphite.900}" } }
+        }
+      },
+      "text": {
+        "default": {
+          "$value": "{primitive.color.graphite.900}",
+          "$extensions": { "studio.modes": { "dark": "{primitive.color.graphite.50}" } }
+        },
+        "muted": {
+          "$value": "{primitive.color.graphite.600}",
+          "$extensions": { "studio.modes": { "dark": "{primitive.color.graphite.300}" } }
+        },
+        "on-accent": {
+          "$value": "{primitive.color.white}",
+          "$extensions": { "studio.modes": { "dark": "{primitive.color.graphite.950}" } }
+        },
+        "subtle": {
+          "$value": "{semantic.color.text.muted}",
+          "$deprecated": "Use {semantic.color.text.muted}"
+        }
+      },
+      "border": {
+        "default": {
+          "$value": "{primitive.color.graphite.200}",
+          "$description": "Hairlines and dividers. Decorative: not relied on to identify a control.",
+          "$extensions": { "studio.modes": { "dark": "{primitive.color.graphite.800}" } }
+        },
+        "control": {
+          "$value": "{primitive.color.graphite.500}",
+          "$description": "Input and checkbox outlines. Same step in both themes."
+        }
+      },
+      "accent": {
+        "default": {
+          "$value": "{primitive.color.viridian.600}",
+          "$extensions": { "studio.modes": { "dark": "{primitive.color.viridian.400}" } }
+        },
+        "hover": {
+          "$value": "{primitive.color.viridian.700}",
+          "$extensions": { "studio.modes": { "dark": "{primitive.color.viridian.300}" } }
+        }
+      },
+      "link": {
+        "default": { "$value": "{semantic.color.accent.default}" },
+        "hover": { "$value": "{semantic.color.accent.hover}" }
+      },
+      "focus": {
+        "ring": { "$value": "{semantic.color.accent.default}" }
+      },
+      "status": {
+        "danger": {
+          "$value": "{primitive.color.red.600}",
+          "$extensions": { "studio.modes": { "dark": "{primitive.color.red.400}" } }
+        }
+      },
+      "shadow": {
+        "default": {
+          "$value": "{primitive.color.shade.soft}",
+          "$extensions": { "studio.modes": { "dark": "{primitive.color.shade.deep}" } }
+        }
+      }
+    },
+    "space": {
+      "$type": "dimension",
+      "inset": {
+        "sm": { "$value": "{primitive.space.2}" },
+        "md": { "$value": "{primitive.space.4}" },
+        "lg": { "$value": "{primitive.space.6}" }
+      },
+      "stack": {
+        "sm": { "$value": "{primitive.space.2}" },
+        "md": { "$value": "{primitive.space.4}" },
+        "lg": { "$value": "{primitive.space.8}" }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "control": { "$value": "{primitive.radius.sm}" },
+      "surface": { "$value": "{primitive.radius.md}" }
+    },
+    "type": {
+      "$type": "typography",
+      "body": {
+        "$value": {
+          "fontFamily": "{primitive.font.family.sans}",
+          "fontSize": "{primitive.font.size.14}",
+          "fontWeight": "{primitive.font.weight.regular}",
+          "letterSpacing": { "value": 0, "unit": "px" },
+          "lineHeight": "{primitive.font.leading.normal}"
+        }
+      },
+      "label": {
+        "$value": {
+          "fontFamily": "{primitive.font.family.sans}",
+          "fontSize": "{primitive.font.size.12}",
+          "fontWeight": "{primitive.font.weight.medium}",
+          "letterSpacing": { "value": 0.24, "unit": "px" },
+          "lineHeight": "{primitive.font.leading.tight}"
+        }
+      },
+      "heading": {
+        "$value": {
+          "fontFamily": "{primitive.font.family.sans}",
+          "fontSize": "{primitive.font.size.28}",
+          "fontWeight": "{primitive.font.weight.semibold}",
+          "letterSpacing": { "value": -0.28, "unit": "px" },
+          "lineHeight": "{primitive.font.leading.tight}"
+        }
+      },
+      "data": {
+        "$description": "Figures in tables. Monospaced so columns of numbers align.",
+        "$value": {
+          "fontFamily": "{primitive.font.family.mono}",
+          "fontSize": "{primitive.font.size.14}",
+          "fontWeight": "{primitive.font.weight.regular}",
+          "letterSpacing": { "value": 0, "unit": "px" },
+          "lineHeight": "{primitive.font.leading.normal}"
+        }
+      }
+    },
+    "elevation": {
+      "$type": "shadow",
+      "raised": {
+        "$value": {
+          "color": "{semantic.color.shadow.default}",
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 1, "unit": "px" },
+          "blur": { "value": 2, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" }
+        }
+      },
+      "overlay": {
+        "$value": [
+          {
+            "color": "{semantic.color.shadow.default}",
+            "offsetX": { "value": 0, "unit": "px" },
+            "offsetY": { "value": 8, "unit": "px" },
+            "blur": { "value": 24, "unit": "px" },
+            "spread": { "value": -4, "unit": "px" }
+          },
+          "{semantic.elevation.raised}"
+        ]
+      }
+    },
+    "motion": {
+      "$type": "transition",
+      "feedback": {
+        "$value": {
+          "duration": "{primitive.duration.fast}",
+          "delay": "{primitive.duration.none}",
+          "timingFunction": "{primitive.ease.out}"
+        }
+      }
+    }
+  }
+}

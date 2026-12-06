@@ -1,0 +1,22 @@
+{
+  "name": "studio-qa",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Website Design Studio QA toolkit: viewport screenshots, console and network errors, overflow, links, forms, axe-core, Lighthouse and visual diff. Installed locally in this folder, never globally.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "qa": "node run-qa.mjs",
+    "selftest": "node selftest.mjs",
+    "serve": "node serve.mjs"
+  },
+  "dependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "lighthouse": "^13.7.0",
+    "pixelmatch": "^8.0.0",
+    "playwright": "^1.65.2",
+    "pngjs": "^7.0.0"
+  }
+}

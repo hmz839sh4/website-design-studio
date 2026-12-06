@@ -1,0 +1,66 @@
+# Dependencies and build output
+node_modules/
+.next/
+out/
+dist/
+build/
+coverage/
+storybook-static/
+.turbo/
+.vercel/
+*.tsbuildinfo
+
+# Test and audit artefacts (reports in md/json stay tracked; heavy binaries do not)
+playwright-report/
+test-results/
+blob-report/
+.lighthouseci/
+projects/*/09-qa/**/*.png
+projects/*/09-qa/**/*.html
+projects/*/09-qa/**/*.webm
+projects/*/09-qa/**/*.zip
+reports/qa/**/*.png
+reports/qa/**/*.html
+reports/mcp/**/*.png
+.playwright-mcp/
+
+# Reference captures are third-party copyrighted material: keep the notes, not the pixels
+references/**/screenshots/
+
+# Secrets and local overrides: never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Impeccable runtime state (shared artefacts stay tracked)
+**/.impeccable/config.local.json
+**/.impeccable/hook.cache.json
+**/.impeccable/hook.pending.json
+**/.impeccable/*.png
+**/.impeccable/review/
+**/.impeccable/questions/
+**/.impeccable/live/server.json
+**/.impeccable/live/sessions/
+**/.impeccable/live/previews/
+**/.impeccable/live/annotations/
+**/.impeccable/live/cache/
+
+# Python bytecode from skill scripts
+__pycache__/
+*.pyc
+
+# Taste Skill build state (finish gate markers, checker output, Chrome profiles)
+**/.taste-skill/
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.idea/
+.vscode/*
+!.vscode/extensions.json

@@ -1,0 +1,84 @@
+{
+  "pagesChecked": 1,
+  "forms": 1,
+  "fields": 3,
+  "buttons": 1,
+  "unlabelled": [],
+  "advisories": [],
+  "pageErrors": [],
+  "pages": [
+    {
+      "url": "http://localhost:61041/contact.html",
+      "forms": [
+        {
+          "selector": "main#main > form",
+          "action": "/thanks.html",
+          "method": "get",
+          "fields": 3,
+          "hasSubmit": true,
+          "novalidate": false
+        }
+      ],
+      "controls": [
+        {
+          "kind": "field",
+          "selector": "input#name",
+          "tag": "input",
+          "type": "text",
+          "name": "name",
+          "label": "Your name",
+          "labelSource": "label",
+          "labelled": true,
+          "required": true,
+          "autocomplete": "name",
+          "inForm": true,
+          "advisories": []
+        },
+        {
+          "kind": "field",
+          "selector": "input#email",
+          "tag": "input",
+          "type": "email",
+          "name": "email",
+          "label": "Email address We only use it to reply.",
+          "labelSource": "label",
+          "labelled": true,
+          "required": true,
+          "autocomplete": "email",
+          "inForm": true,
+          "advisories": []
+        },
+        {
+          "kind": "field",
+          "selector": "textarea#job",
+          "tag": "textarea",
+          "type": "textarea",
+          "name": "job",
+          "label": "The job Format, quantity and date, as far as you know them.",
+          "labelSource": "label",
+          "labelled": true,
+          "required": true,
+          "autocomplete": null,
+          "inForm": true,
+          "advisories": []
+        },
+        {
+          "kind": "button",
+          "selector": "main#main > form > button",
+          "tag": "button",
+          "type": "submit",
+          "name": null,
+          "label": "Send enquiry",
+          "labelSource": "content",
+          "labelled": true,
+          "required": false,
+          "autocomplete": null,
+          "inForm": true,
+          "advisories": []
+        }
+      ],
+      "hiddenSkipped": 0
+    }
+  ],
+  "pass": true
+}

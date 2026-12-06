@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Broken fixture</title>
+  <style>
+    body { margin: 0; padding: 16px; font-family: Arial, sans-serif; background: #ffffff; color: #222222; }
+    a { outline: none; }
+    .wide { width: 640px; background: #dddddd; padding: 12px; }          /* planted: overflows at 375 and 390 */
+    .faint { color: #c4c4c4; }                                           /* planted: contrast far below 4.5:1 */
+    .icon { width: 44px; height: 44px; border: 1px solid #222222; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <h1>Broken fixture</h1>
+  <p>Every defect on this page is planted so the QA toolkit can prove it detects it.</p>
+
+  <div class="wide">This block is 640 pixels wide whatever the screen.</div>
+
+  <p class="faint">This paragraph is light grey on white and cannot be read comfortably.</p>
+
+  <img src="/missing-photo.png" width="200" height="120">                <!-- planted: no alt, file does not exist -->
+
+  <p>
+    <a href="/page-that-does-not-exist.html">A link to a page that is not there</a>
+    <a href="#nowhere">A link to an anchor that is not there</a>
+    <a>An anchor with no destination</a>
+    <a href="/" tabindex="5">A link with a positive tabindex</a>
+  </p>
+
+  <form action="/" method="get">
+    <input type="text" name="email" placeholder="Email">                   <!-- planted: placeholder only -->
+    <button type="button" class="icon"></button>                           <!-- planted: no accessible name -->
+    <button type="submit">Send</button>
+  </form>
+
+  <script>
+    console.error('Planted console error from the bad fixture');
+    setTimeout(function () { throw new Error('Planted uncaught error from the bad fixture'); }, 0);
+  </script>
+</body>
+</html>

@@ -1,0 +1,404 @@
+{
+  "url": "https://www.gov.uk/",
+  "finalUrl": "https://www.gov.uk/",
+  "httpStatus": 200,
+  "captured": "2026-12-06T04:18:16.087Z",
+  "desktop": {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "title": "Welcome to GOV.UK",
+    "description": "GOV.UK - The best place to find government services and information.",
+    "lang": "en",
+    "viewportMeta": "width=device-width, initial-scale=1",
+    "generator": null,
+    "page": {
+      "screens": 5.5,
+      "overflowX": false,
+      "scrollWidth": 1440
+    },
+    "typography": {
+      "h1": {
+        "family": "GDS Transport",
+        "stack": "\"GDS Transport\", arial, sans-serif",
+        "sizePx": 64,
+        "lineHeight": 1.2,
+        "weight": "700",
+        "letterSpacingEm": 0,
+        "transform": null,
+        "colour": "#ffffff",
+        "sample": "The best place to find government services and information"
+      },
+      "h2": {
+        "family": "GDS Transport",
+        "stack": "\"GDS Transport\", arial, sans-serif",
+        "sizePx": 24,
+        "lineHeight": 1.25,
+        "weight": "700",
+        "letterSpacingEm": 0,
+        "transform": null,
+        "colour": "#0b0c0c",
+        "sample": "Cookies on GOV.UK"
+      },
+      "h3": {
+        "family": "GDS Transport",
+        "stack": "\"GDS Transport\", arial, sans-serif",
+        "sizePx": 19,
+        "lineHeight": 1.32,
+        "weight": "700",
+        "letterSpacingEm": 0,
+        "transform": null,
+        "colour": "#0b0c0c",
+        "sample": "Benefits"
+      },
+      "body": {
+        "family": "GDS Transport",
+        "stack": "\"GDS Transport\", arial, sans-serif",
+        "sizePx": 19,
+        "lineHeight": 1.32,
+        "weight": "400",
+        "letterSpacingEm": 0,
+        "transform": null,
+        "colour": "#0b0c0c",
+        "sample": "We’d like to set additional cookies to understand how you us"
+      },
+      "navLink": {
+        "family": "GDS Transport",
+        "stack": "\"GDS Transport\", arial, sans-serif",
+        "sizePx": 30,
+        "lineHeight": 1,
+        "weight": "400",
+        "letterSpacingEm": 0,
+        "transform": null,
+        "colour": "#ffffff",
+        "sample": "GOV.UK"
+      },
+      "button": {
+        "family": "GDS Transport",
+        "stack": "\"GDS Transport\", arial, sans-serif",
+        "sizePx": 19,
+        "lineHeight": 1,
+        "weight": "400",
+        "letterSpacingEm": 0,
+        "transform": null,
+        "colour": "#ffffff",
+        "sample": "Accept additional cookies"
+      }
+    },
+    "loadedFamilies": [
+      "GDS Transport"
+    ],
+    "colour": {
+      "pageBackground": "#ffffff",
+      "backgrounds": [
+        {
+          "hex": "#1d70b8",
+          "share": 42.9
+        },
+        {
+          "hex": "#ffffff",
+          "share": 29.5
+        },
+        {
+          "hex": "#f4f8fb",
+          "share": 26.4
+        },
+        {
+          "hex": "#0f7a52",
+          "share": 1
+        },
+        {
+          "hex": "#d2e2f1",
+          "share": 0.1
+        }
+      ],
+      "text": [
+        {
+          "hex": "#0b0c0c",
+          "share": 63.2
+        },
+        {
+          "hex": "#1a65a6",
+          "share": 28.9
+        },
+        {
+          "hex": "#ffffff",
+          "share": 6.5
+        },
+        {
+          "hex": "#000000",
+          "share": 0.7
+        },
+        {
+          "hex": "#1d70b8",
+          "share": 0.6
+        }
+      ]
+    },
+    "hero": {
+      "h1": {
+        "text": "The best place to find government services and information",
+        "leftPx": 240,
+        "topPx": 416,
+        "widthPx": 768,
+        "widthShare": 53,
+        "align": "left",
+        "lines": 3
+      },
+      "h1Count": 1,
+      "largestMedia": {
+        "tag": "svg",
+        "widthPx": 162,
+        "heightPx": 30,
+        "viewportShare": 0
+      },
+      "actions": [
+        "Accept additional cookies",
+        "Reject additional cookies"
+      ]
+    },
+    "navigation": {
+      "links": [
+        "GOV.UK"
+      ],
+      "linkCount": 1,
+      "headerHeightPx": 62,
+      "headerPosition": "static",
+      "menuButton": true
+    },
+    "spacing": {
+      "gutterPx": 240,
+      "contentWidthPx": 960,
+      "widestParagraphPx": 630,
+      "bodySizePx": 19,
+      "charactersPerLine": null,
+      "sections": [
+        {
+          "tag": "header",
+          "heightPx": 425
+        },
+        {
+          "tag": "section",
+          "heightPx": 321
+        },
+        {
+          "tag": "div",
+          "heightPx": 2770
+        }
+      ]
+    },
+    "motion": {
+      "runningAnimations": 0,
+      "elementsWithTransition": 0,
+      "elementsWithAnimation": 0,
+      "stickyOrFixed": 0,
+      "canvases": 0,
+      "autoplayVideos": 0
+    },
+    "hints": []
+  },
+  "mobile": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "title": "Welcome to GOV.UK",
+    "description": "GOV.UK - The best place to find government services and information.",
+    "lang": "en",
+    "viewportMeta": "width=device-width, initial-scale=1",
+    "generator": null,
+    "page": {
+      "screens": 9.3,
+      "overflowX": false,
+      "scrollWidth": 390
+    },
+    "typography": {
+      "h1": {
+        "family": "GDS Transport",
+        "stack": "\"GDS Transport\", arial, sans-serif",
+        "sizePx": 40,
+        "lineHeight": 1.2,
+        "weight": "700",
+        "letterSpacingEm": 0,
+        "transform": null,
+        "colour": "#ffffff",
+        "sample": "The best place to find government services and information"
+      },
+      "h2": {
+        "family": "GDS Transport",
+        "stack": "\"GDS Transport\", arial, sans-serif",
+        "sizePx": 21,
+        "lineHeight": 1.19,
+        "weight": "700",
+        "letterSpacingEm": 0,
+        "transform": null,
+        "colour": "#0b0c0c",
+        "sample": "Cookies on GOV.UK"
+      },
+      "h3": {
+        "family": "GDS Transport",
+        "stack": "\"GDS Transport\", arial, sans-serif",
+        "sizePx": 19,
+        "lineHeight": 1.32,
+        "weight": "700",
+        "letterSpacingEm": 0,
+        "transform": null,
+        "colour": "#0b0c0c",
+        "sample": "Benefits"
+      },
+      "body": {
+        "family": "GDS Transport",
+        "stack": "\"GDS Transport\", arial, sans-serif",
+        "sizePx": 19,
+        "lineHeight": 1.32,
+        "weight": "400",
+        "letterSpacingEm": 0,
+        "transform": null,
+        "colour": "#0b0c0c",
+        "sample": "We’d like to set additional cookies to understand how you us"
+      },
+      "navLink": {
+        "family": "GDS Transport",
+        "stack": "\"GDS Transport\", arial, sans-serif",
+        "sizePx": 30,
+        "lineHeight": 1,
+        "weight": "400",
+        "letterSpacingEm": 0,
+        "transform": null,
+        "colour": "#ffffff",
+        "sample": "GOV.UK"
+      },
+      "button": {
+        "family": "GDS Transport",
+        "stack": "\"GDS Transport\", arial, sans-serif",
+        "sizePx": 19,
+        "lineHeight": 1,
+        "weight": "400",
+        "letterSpacingEm": 0,
+        "transform": null,
+        "colour": "#ffffff",
+        "sample": "Accept additional cookies"
+      }
+    },
+    "loadedFamilies": [
+      "GDS Transport"
+    ],
+    "colour": {
+      "pageBackground": "#ffffff",
+      "backgrounds": [
+        {
+          "hex": "#ffffff",
+          "share": 35.8
+        },
+        {
+          "hex": "#f4f8fb",
+          "share": 30
+        },
+        {
+          "hex": "#1d70b8",
+          "share": 29.3
+        },
+        {
+          "hex": "#0f7a52",
+          "share": 4.5
+        },
+        {
+          "hex": "#d2e2f1",
+          "share": 0.4
+        }
+      ],
+      "text": [
+        {
+          "hex": "#0b0c0c",
+          "share": 58.7
+        },
+        {
+          "hex": "#1a65a6",
+          "share": 29.8
+        },
+        {
+          "hex": "#ffffff",
+          "share": 9.5
+        },
+        {
+          "hex": "#000000",
+          "share": 1.1
+        },
+        {
+          "hex": "#1d70b8",
+          "share": 0.9
+        }
+      ]
+    },
+    "hero": {
+      "h1": {
+        "text": "The best place to find government services and information",
+        "leftPx": 24,
+        "topPx": 540,
+        "widthPx": 342,
+        "widthShare": 88,
+        "align": "left",
+        "lines": 4
+      },
+      "h1Count": 1,
+      "largestMedia": {
+        "tag": "svg",
+        "widthPx": 162,
+        "heightPx": 30,
+        "viewportShare": 1
+      },
+      "actions": [
+        "Accept additional cookies",
+        "Reject additional cookies"
+      ]
+    },
+    "navigation": {
+      "links": [
+        "GOV.UK"
+      ],
+      "linkCount": 1,
+      "headerHeightPx": 62,
+      "headerPosition": "static",
+      "menuButton": true
+    },
+    "spacing": {
+      "gutterPx": 15,
+      "contentWidthPx": 360,
+      "widestParagraphPx": 360,
+      "bodySizePx": 19,
+      "charactersPerLine": 31,
+      "sections": [
+        {
+          "tag": "header",
+          "heightPx": 334
+        },
+        {
+          "tag": "section",
+          "heightPx": 472
+        },
+        {
+          "tag": "div",
+          "heightPx": 4471
+        }
+      ]
+    },
+    "motion": {
+      "runningAnimations": 0,
+      "elementsWithTransition": 0,
+      "elementsWithAnimation": 0,
+      "stickyOrFixed": 0,
+      "canvases": 0,
+      "autoplayVideos": 0
+    },
+    "hints": []
+  },
+  "reducedMotion": {
+    "runningAnimations": 0,
+    "elementsWithTransition": 0,
+    "elementsWithAnimation": 0,
+    "stickyOrFixed": 0,
+    "canvases": 0,
+    "autoplayVideos": 0
+  }
+}

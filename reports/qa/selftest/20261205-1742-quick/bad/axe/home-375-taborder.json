@@ -1,0 +1,91 @@
+{
+  "focusableCount": 6,
+  "stops": 6,
+  "reachedLimit": false,
+  "firstStop": {
+    "selector": "body > p:nth-of-type(3) > a:nth-of-type(4)",
+    "name": "A link with a positive tabindex"
+  },
+  "skipLinkFirst": false,
+  "order": [
+    {
+      "n": 1,
+      "selector": "body > p:nth-of-type(3) > a:nth-of-type(4)",
+      "tag": "a",
+      "name": "A link with a positive tabindex",
+      "visible": true,
+      "indicatorDetected": true,
+      "target": {
+        "width": 208,
+        "height": 17
+      }
+    },
+    {
+      "n": 2,
+      "selector": "body > p:nth-of-type(3) > a:nth-of-type(1)",
+      "tag": "a",
+      "name": "A link to a page that is not there",
+      "visible": true,
+      "indicatorDetected": true,
+      "target": {
+        "width": 224,
+        "height": 17
+      }
+    },
+    {
+      "n": 3,
+      "selector": "body > p:nth-of-type(3) > a:nth-of-type(2)",
+      "tag": "a",
+      "name": "A link to an anchor that is not there",
+      "visible": true,
+      "indicatorDetected": true,
+      "target": {
+        "width": 306,
+        "height": 35
+      }
+    },
+    {
+      "n": 4,
+      "selector": "body > form > input",
+      "tag": "input",
+      "name": "Email",
+      "visible": true,
+      "indicatorDetected": true,
+      "target": {
+        "width": 177,
+        "height": 21
+      }
+    },
+    {
+      "n": 5,
+      "selector": "body > form > button.icon:nth-of-type(1)",
+      "tag": "button",
+      "name": "",
+      "visible": true,
+      "indicatorDetected": true,
+      "target": {
+        "width": 44,
+        "height": 44
+      }
+    },
+    {
+      "n": 6,
+      "selector": "body > form > button:nth-of-type(2)",
+      "tag": "button",
+      "name": "Send",
+      "visible": true,
+      "indicatorDetected": true,
+      "target": {
+        "width": 47,
+        "height": 21
+      }
+    }
+  ],
+  "flags": [
+    {
+      "type": "positive-tabindex",
+      "selector": "body > p:nth-of-type(3) > a:nth-of-type(4)",
+      "note": "tabindex=\"5\" overrides the natural order."
+    }
+  ]
+}

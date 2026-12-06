@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact Hollow Press</title>
+  <meta name="description" content="Ask Hollow Press about a letterpress job. A fictional contact page used as a test fixture.">
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap">
+    <nav class="masthead" aria-label="Main">
+      <a class="name" href="/">Hollow Press</a>
+      <ul>
+        <li><a href="/">Work</a></li>
+        <li><a href="/#process">Process</a></li>
+        <li><a href="/contact.html" aria-current="page">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main" class="wrap">
+    <h1>Ask about a job.</h1>
+    <p class="lede">Tell us what you want printed and when you need it. We reply within two working days.</p>
+    <form action="/thanks.html" method="get">
+      <div>
+        <label for="name">Your name</label>
+        <input id="name" name="name" type="text" autocomplete="name" required>
+      </div>
+      <div>
+        <label for="email">Email address <span class="hint">We only use it to reply.</span></label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+      </div>
+      <div>
+        <label for="job">The job <span class="hint">Format, quantity and date, as far as you know them.</span></label>
+        <textarea id="job" name="job" rows="6" required></textarea>
+      </div>
+      <button type="submit">Send enquiry</button>
+    </form>
+  </main>
+  <footer class="wrap">
+    <p>Hollow Press is a fictional business. This page is a fixture for the studio QA toolkit.</p>
+  </footer>
+</body>
+</html>

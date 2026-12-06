@@ -1,0 +1,88 @@
+/* Greybox base for projects/<slug>/05-wireframes/wireframes/.
+   Shared by every greybox page. Do not edit it per page: page layout goes in the page's own <style>.
+   Greys only, system font, no radius, no shadow, no brand. If it starts to look designed, it is wrong. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --ink: #111; --ink-2: #555; --line: #999; --fill: #ddd; --page: #f4f4f4; --paper: #fff;
+  --gap: 16px; --margin: 16px; --max: 1440px;
+  --fold: 667px; /* studio reference heights for the first screen, per width */
+}
+@media (min-width: 390px)  { :root { --fold: 844px; } }
+@media (min-width: 768px)  { :root { --fold: 1024px; --gap: 24px; --margin: 32px; } }
+@media (min-width: 1024px) { :root { --fold: 768px; } }
+@media (min-width: 1440px) { :root { --fold: 900px; --margin: 64px; } }
+@media (min-width: 1920px) { :root { --fold: 1080px; } }
+
+html { font: 16px/1.5 system-ui, sans-serif; color: var(--ink); background: var(--page); }
+body { position: relative; margin: 0; }
+
+/* Fold marker: a dashed line at the reference height, visible in full-page captures. */
+body::after {
+  content: "fold"; position: absolute; top: var(--fold); left: 0; right: 0;
+  border-top: 2px dashed var(--ink-2); padding-left: 4px;
+  font-size: 11px; line-height: 1.4; color: var(--ink-2); pointer-events: none;
+}
+
+h1, h2, h3, p, ul, ol, dl, figure { margin: 0; }
+h1 { font-size: 2rem; line-height: 1.15; }
+h2 { font-size: 1.5rem; line-height: 1.2; }
+h3 { font-size: 1.125rem; line-height: 1.3; }
+p, li, dd { max-width: 65ch; }
+ul, ol { padding-left: 1.25em; }
+dt { font-weight: 600; }
+dd { margin: 0 0 12px; }
+a { color: inherit; }
+.meta { font-size: 0.875rem; color: var(--ink-2); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+/* Section: full-width band, section ID printed top left from data-id. */
+.sec { position: relative; padding: 48px var(--margin); border-top: 1px solid var(--line); background: var(--paper); }
+.sec::before {
+  content: attr(data-id); position: absolute; top: 0; left: 0; padding: 2px 8px;
+  font-size: 12px; line-height: 1.4; color: var(--paper); background: var(--ink);
+}
+
+/* The wireframe grid: 4 columns, 8 from 768, 12 from 1024. Children stack full width
+   until the page's own CSS gives them a grid-column. "cols 5 . 6" is 1 / span 5 and 7 / span 6. */
+.wrap {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap);
+  align-items: start; max-width: var(--max); margin: 0 auto;
+}
+.wrap > * { grid-column: 1 / -1; min-width: 0; }
+@media (min-width: 768px)  { .wrap { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .wrap { grid-template-columns: repeat(12, minmax(0, 1fr)); } }
+
+/* Media placeholder: a grey block at the stated ratio, with the subject written inside it. */
+.media {
+  display: grid; place-items: center; aspect-ratio: var(--ratio, 3 / 2); padding: 12px;
+  font-size: 0.875rem; text-align: center; color: var(--ink-2);
+  background: var(--fill); border: 1px solid var(--line);
+}
+.bleed { margin-inline: calc(-1 * var(--margin)); }
+
+/* Controls */
+.btn {
+  display: inline-block; min-height: 44px; padding: 8px 20px;
+  font: inherit; font-weight: 600; text-align: center; text-decoration: none;
+  color: var(--paper); background: var(--ink); border: 2px solid var(--ink); border-radius: 0; cursor: pointer;
+}
+.btn.secondary { color: var(--ink); background: transparent; }
+.btn.full { display: block; width: 100%; }
+label { display: block; margin-bottom: 4px; font-weight: 600; }
+input, select, textarea {
+  width: 100%; min-height: 44px; padding: 8px 12px; font: inherit; color: inherit;
+  background: var(--paper); border: 1px solid var(--ink-2); border-radius: 0;
+}
+
+/* Annotation marker: <span class="n">N3</span> next to the element the note belongs to. */
+.n { margin-left: 4px; padding: 0 4px; font-size: 11px; font-weight: 700; vertical-align: super; border: 1px solid var(--ink); }
+
+/* State gallery: after the footer, clearly outside the page. One .state block per STATE line. */
+.states { padding: 48px var(--margin); border-top: 8px solid var(--ink); }
+.states > * { max-width: var(--max); margin: 0 auto var(--gap); }
+.state { padding: 16px; background: var(--paper); border: 2px dashed var(--line); }
+.state > h3 { margin-bottom: 8px; font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

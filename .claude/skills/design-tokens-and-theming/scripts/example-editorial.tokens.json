@@ -1,0 +1,181 @@
+{
+  "$description": "Halden Atelier, a fictional bespoke furniture maker. Single brand, light only, fluid type. Example input for tokens-to-css.mjs.",
+  "primitive": {
+    "color": {
+      "$type": "color",
+      "linen": {
+        "50": { "$value": { "colorSpace": "oklch", "components": [0.975, 0.008, 85], "hex": "#f9f6f1" } },
+        "100": { "$value": { "colorSpace": "oklch", "components": [0.945, 0.012, 85], "hex": "#f0ece4" } },
+        "200": { "$value": { "colorSpace": "oklch", "components": [0.9, 0.015, 85], "hex": "#e3ddd3" } },
+        "500": { "$value": { "colorSpace": "oklch", "components": [0.62, 0.02, 75], "hex": "#8d8579" } }
+      },
+      "umber": {
+        "600": { "$value": { "colorSpace": "oklch", "components": [0.45, 0.03, 60], "hex": "#625245" } },
+        "950": { "$value": { "colorSpace": "oklch", "components": [0.18, 0.02, 55], "hex": "#190f09" } }
+      },
+      "verdigris": {
+        "600": { "$value": { "colorSpace": "oklch", "components": [0.5, 0.08, 185], "hex": "#1b7269" } },
+        "700": { "$value": { "colorSpace": "oklch", "components": [0.42, 0.065, 185], "hex": "#175852" } }
+      }
+    },
+    "font": {
+      "family": {
+        "$type": "fontFamily",
+        "serif": { "$value": ["Newsreader", "Georgia", "serif"] },
+        "sans": { "$value": ["Hanken Grotesk", "system-ui", "sans-serif"] }
+      },
+      "size": {
+        "$type": "dimension",
+        "$description": "Fluid steps. min applies at viewport.min and max at viewport.max. The clamp() between them is written in CSS, because a DTCG dimension is px or rem only.",
+        "sm": {
+          "min": { "$value": { "value": 0.8125, "unit": "rem" } },
+          "max": { "$value": { "value": 0.875, "unit": "rem" } }
+        },
+        "md": {
+          "min": { "$value": { "value": 1.0625, "unit": "rem" } },
+          "max": { "$value": { "value": 1.25, "unit": "rem" } }
+        },
+        "xl": {
+          "min": { "$value": { "value": 1.75, "unit": "rem" } },
+          "max": { "$value": { "value": 2.75, "unit": "rem" } }
+        },
+        "3xl": {
+          "min": { "$value": { "value": 2.75, "unit": "rem" } },
+          "max": { "$value": { "value": 6, "unit": "rem" } }
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "regular": { "$value": 400 },
+        "medium": { "$value": 500 }
+      },
+      "leading": {
+        "$type": "number",
+        "tight": { "$value": 1.02 },
+        "snug": { "$value": 1.15 },
+        "relaxed": { "$value": 1.6 }
+      },
+      "tracking": {
+        "$type": "number",
+        "$description": "In em, so it scales with fluid sizes. Apply as calc(var(--type-display-tracking) * 1em).",
+        "tight": { "$value": -0.02 },
+        "normal": { "$value": 0 },
+        "caps": { "$value": 0.08 }
+      }
+    },
+    "space": {
+      "$type": "dimension",
+      "$description": "Multiples of 0.25rem. The name is the multiplier.",
+      "2": { "$value": { "value": 0.5, "unit": "rem" } },
+      "4": { "$value": { "value": 1, "unit": "rem" } },
+      "6": { "$value": { "value": 1.5, "unit": "rem" } },
+      "12": { "$value": { "value": 3, "unit": "rem" } },
+      "16": { "$value": { "value": 4, "unit": "rem" } },
+      "40": { "$value": { "value": 10, "unit": "rem" } }
+    },
+    "radius": {
+      "$type": "dimension",
+      "none": { "$value": { "value": 0, "unit": "px" } }
+    },
+    "border-width": {
+      "$type": "dimension",
+      "hairline": { "$value": { "value": 1, "unit": "px" } }
+    },
+    "viewport": {
+      "$type": "dimension",
+      "$description": "The two widths the fluid scale is fixed at: 375 px and 1440 px.",
+      "min": { "$value": { "value": 23.4375, "unit": "rem" } },
+      "max": { "$value": { "value": 90, "unit": "rem" } }
+    }
+  },
+  "semantic": {
+    "color": {
+      "$type": "color",
+      "surface": {
+        "default": { "$value": "{primitive.color.linen.50}", "$description": "Page." },
+        "sunken": { "$value": "{primitive.color.linen.100}", "$description": "Journal pull-outs, the enquiry band." }
+      },
+      "text": {
+        "default": { "$value": "{primitive.color.umber.950}" },
+        "muted": { "$value": "{primitive.color.umber.600}", "$description": "Captions, dates, material specifications." }
+      },
+      "border": {
+        "default": { "$value": "{primitive.color.linen.200}", "$description": "Hairline rules. Decorative." },
+        "control": { "$value": "{primitive.color.linen.500}", "$description": "Form field underline." }
+      },
+      "link": {
+        "default": { "$value": "{primitive.color.verdigris.600}" },
+        "hover": { "$value": "{primitive.color.verdigris.700}" }
+      },
+      "focus": {
+        "ring": { "$value": "{primitive.color.verdigris.600}" }
+      }
+    },
+    "type": {
+      "display": {
+        "family": { "$value": "{primitive.font.family.serif}" },
+        "size-min": { "$value": "{primitive.font.size.3xl.min}" },
+        "size-max": { "$value": "{primitive.font.size.3xl.max}" },
+        "weight": { "$value": "{primitive.font.weight.regular}" },
+        "leading": { "$value": "{primitive.font.leading.tight}" },
+        "tracking": { "$value": "{primitive.font.tracking.tight}" }
+      },
+      "title": {
+        "family": { "$value": "{primitive.font.family.serif}" },
+        "size-min": { "$value": "{primitive.font.size.xl.min}" },
+        "size-max": { "$value": "{primitive.font.size.xl.max}" },
+        "weight": { "$value": "{primitive.font.weight.regular}" },
+        "leading": { "$value": "{primitive.font.leading.snug}" },
+        "tracking": { "$value": "{primitive.font.tracking.tight}" }
+      },
+      "body": {
+        "family": { "$value": "{primitive.font.family.sans}" },
+        "size-min": { "$value": "{primitive.font.size.md.min}" },
+        "size-max": { "$value": "{primitive.font.size.md.max}" },
+        "weight": { "$value": "{primitive.font.weight.regular}" },
+        "leading": { "$value": "{primitive.font.leading.relaxed}" },
+        "tracking": { "$value": "{primitive.font.tracking.normal}" }
+      },
+      "eyebrow": {
+        "family": { "$value": "{primitive.font.family.sans}" },
+        "size-min": { "$value": "{primitive.font.size.sm.min}" },
+        "size-max": { "$value": "{primitive.font.size.sm.max}" },
+        "weight": { "$value": "{primitive.font.weight.medium}" },
+        "leading": { "$value": "{primitive.font.leading.snug}" },
+        "tracking": { "$value": "{primitive.font.tracking.caps}" }
+      }
+    },
+    "measure": {
+      "$type": "number",
+      "body": { "$value": 66, "$description": "Characters per line. Apply as max-inline-size: calc(var(--measure-body) * 1ch)." }
+    },
+    "space": {
+      "$type": "dimension",
+      "stack": {
+        "sm": { "$value": "{primitive.space.2}" },
+        "md": { "$value": "{primitive.space.6}" }
+      },
+      "gutter": {
+        "default": { "$value": "{primitive.space.6}" }
+      },
+      "section": {
+        "min": { "$value": "{primitive.space.16}", "$description": "Between page sections at 375 px." },
+        "max": { "$value": "{primitive.space.40}", "$description": "Between page sections at 1440 px and wider." }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "control": { "$value": "{primitive.radius.none}", "$description": "Square corners everywhere: the brand is joinery, not upholstery." }
+    },
+    "rule": {
+      "$type": "border",
+      "hairline": {
+        "$value": {
+          "color": "{semantic.color.border.default}",
+          "width": "{primitive.border-width.hairline}",
+          "style": "solid"
+        }
+      }
+    }
+  }
+}

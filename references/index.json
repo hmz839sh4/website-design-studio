@@ -1,0 +1,20 @@
+{
+  "generated": "2026-12-06T04:21:34.416Z",
+  "count": 1,
+  "complete": 0,
+  "incomplete": 1,
+  "entries": [
+    {
+      "title": "Welcome to GOV.UK",
+      "url": "https://www.gov.uk/",
+      "category": "corporate",
+      "slug": "gov-uk",
+      "source": "other",
+      "captured": "2026-12-06",
+      "status": "incomplete",
+      "tags": [],
+      "principle": "",
+      "path": "corporate/gov-uk/reference.md"
+    }
+  ]
+}

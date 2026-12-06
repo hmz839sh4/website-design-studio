@@ -1,0 +1,24 @@
+QA run good
+  site    http://localhost:61041/
+  output  reports/qa/selftest/20261205-1743/good
+  checks  screenshots, overflow, console, links, forms, a11y, lighthouse, browsers
+  pages   /, /contact.html
+  [ok] screenshots: 24 files at 6 widths
+  [ok] overflow: 0 overflowing of 12 page views
+  [ok] console: 0 uncaught, 0 console errors, 0 failed first-party requests
+  [ok] links: 0 broken of 2 internal URLs
+  [ok] forms: 0 unlabelled of 4 controls
+  [ok] a11y (axe): 0 critical, 0 serious, 0 moderate, 0 minor
+  [ok] lighthouse (lab): home mobile P100 A100 BP100 SEO100; contact mobile P100 A100 BP100 SEO100
+  [ok] browsers: chromium 159.0.8154.6, firefox 159.0, webkit 27.2; 0 problem(s)
+
+  PASS     No horizontal overflow at any of the six widths
+  PASS     Zero uncaught console errors and zero failed first-party requests
+  PASS     Zero broken internal links
+  PASS     Every form control labelled
+  PASS     Zero axe violations of impact serious or critical
+  MANUAL   Keyboard walk-through completed
+  MANUAL   No judged criterion scored below 3
+
+Verdict: PASS (automated gates only)
+Report:  reports/qa/selftest/20261205-1743/good/report.md

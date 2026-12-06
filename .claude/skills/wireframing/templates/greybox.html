@@ -1,0 +1,140 @@
+<!doctype html>
+<!--
+  Greybox starter. Copy this file and greybox.css into projects/<slug>/05-wireframes/wireframes/.
+  One file per page, named after the page ID in wireframes.md (home.html, pricing.html).
+
+  Rules
+  - Same section IDs, element order and copy as wireframes.md. The notation stays the source of truth.
+  - Semantic HTML: real headings, lists, labels and buttons. Element order here is source order.
+  - Greys only. No images: a .media block carries the subject as text. Set its ratio as --ratio in the
+    page CSS, never inline, so that each width can change it.
+  - Page layout goes in the <style> below, one rule per composition line, quoted in a comment.
+  - States go in the gallery after the footer, one block per STATE line.
+  - The dashed "fold" line is drawn by greybox.css at the reference height for the current width.
+  - No script. Add behaviour only when the behaviour is what is being tested.
+
+  Serve    node tools/qa/serve.mjs projects/<slug>/05-wireframes/wireframes --port 4173
+  Capture  node tools/qa/screenshots.mjs --url http://localhost:4173 --out projects/<slug>/05-wireframes/wireframes/shots --paths /home.html
+-->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Greybox: home (Marram)</title>
+  <link rel="stylesheet" href="greybox.css">
+  <style>
+    /* SH-header  @375 cols 2 1 1: [a] / [b(as MENU)] / [c]   @1024 cols 2 7 3: [a] / [b] / [c] */
+    header.sec { padding-block: 28px 12px; }
+    .hdr { display: flex; align-items: center; justify-content: space-between; gap: var(--gap); max-width: var(--max); margin: 0 auto; }
+    .hdr ul { display: none; gap: var(--gap); padding: 0; list-style: none; }
+    @media (min-width: 1024px) { .hdr ul { display: flex; } .hdr button { display: none; } }
+
+    /* S1  @375 stack: a b c d(2 col, full) FOLD e(bleed) f */
+    #s1 .media { --ratio: 4 / 5; }
+    .booking { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); align-items: end; }
+
+    /* S1  @768 stack: e(bleed, 16:9) a b c d(row) FOLD f */
+    @media (min-width: 768px) {
+      #s1 .media { order: -1; --ratio: 16 / 9; }
+      .booking { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    /* S1  @1024 cols 6 6: [a b c d(2 col) f] / [e(4:5)] */
+    @media (min-width: 1024px) {
+      #s1 .wrap { grid-template-rows: repeat(4, auto) 1fr; }
+      #s1 .wrap > * { grid-column: 1 / span 6; }
+      #s1 .media { grid-column: 7 / span 6; grid-row: 1 / span 5; order: 0; margin-inline: 0; --ratio: 4 / 5; }
+      .booking { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    /* S1  @1440 cols 5 . 6: [a b c f] / [e(4:3, bleed)] then stack: d(row) FOLD */
+    @media (min-width: 1440px) {
+      #s1 .wrap { grid-template-rows: repeat(3, auto) 1fr auto; }
+      #s1 .wrap > * { grid-column: 1 / span 5; }
+      #s1 .media { grid-column: 7 / span 6; grid-row: 1 / span 4; margin-right: calc(-1 * var(--margin)); --ratio: 4 / 3; }
+      #s1 .booking { grid-column: 1 / -1; grid-row: 5; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    /* S1  @1920 hold 1440 > content capped at 1440 and centred; e stops bleeding */
+    @media (min-width: 1920px) { #s1 .media { margin-right: 0; } }
+
+    /* S2  @768 c(2 col)   @1024 cols 4 . 7: [a b d] / [c(2 col)] */
+    .dishes { padding: 0; list-style: none; }
+    .dishes li { display: flex; justify-content: space-between; gap: var(--gap); margin-bottom: 12px; break-inside: avoid; }
+    @media (min-width: 768px) { .dishes { columns: 2; column-gap: var(--gap); } }
+    @media (min-width: 1024px) {
+      #s2 .wrap > * { grid-column: 1 / span 4; }
+      #s2 .dishes { grid-column: 6 / span 7; grid-row: 1 / span 3; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="sec" data-id="SH-header">
+  <div class="hdr">
+    <a href="#">Marram</a>
+    <nav aria-label="Main">
+      <button class="btn secondary" type="button">Menu</button>
+      <ul>
+        <li><a href="#s2">Menu</a></li>
+        <li><a href="#">Find us</a></li>
+        <li><a href="#">Private dining</a></li>
+        <li><a href="#">Vouchers</a></li>
+      </ul>
+    </nav>
+    <a class="btn" href="#s1">Book a table</a>
+  </div>
+</header>
+
+<main>
+  <section class="sec" id="s1" data-id="S1 arrival">
+    <div class="wrap">
+      <h1>Wood-fired cooking on the quay at Wellsby</h1>
+      <p>Thirty-eight seats, one fire, and a menu that changes with the boats and the market garden.</p>
+      <p class="meta">Open now until 22:00 <span class="n">N2</span></p>
+      <form class="booking" action="#">
+        <div><label for="date">Date</label><input id="date" name="date" type="date"></div>
+        <div><label for="guests">Guests</label><select id="guests" name="guests"><option>2</option><option>3</option><option>4</option></select></div>
+        <div><label for="time">Time</label><select id="time" name="time"><option>19:30</option><option>19:45</option></select></div>
+        <button class="btn full" type="submit">Find a table</button>
+      </form>
+      <figure class="media bleed">IMG. The dining room mid-service seen from the pass: full tables, evening light, nobody posing.</figure>
+      <p class="meta">Michelin Guide 2026. Good Food Guide 2026. <span class="n">N4</span></p>
+    </div>
+  </section>
+
+  <section class="sec" id="s2" data-id="S2 menu">
+    <div class="wrap">
+      <h2>This week</h2>
+      <p class="meta">Menu for the week of 9 December. It changes on Wednesdays.</p>
+      <ul class="dishes">
+        <li><span>Smoked eel, beetroot, horseradish</span><span>12</span></li>
+        <li><span>Leeks from the embers, brown butter, hazelnut (v)</span><span>10</span></li>
+        <li><span>Whole plaice, seaweed butter, pink fir potatoes</span><span>26</span></li>
+        <li><span>Burnt honey tart, creme fraiche</span><span>9</span></li>
+      </ul>
+      <p><a href="#">Full menu and wine list</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="sec" data-id="SH-footer">
+  <div class="wrap"><p class="meta">Footer: address, hours today, legal links.</p></div>
+</footer>
+
+<section class="states" aria-label="States, not part of the page">
+  <h2>States (not part of the page)</h2>
+  <div class="state">
+    <h3>S1 empty</h3>
+    <p>Nothing at 19:30 on Friday 11 December. Nearest tables:</p>
+    <p><button class="btn secondary" type="button">18:45</button> <button class="btn secondary" type="button">21:15</button></p>
+  </div>
+  <div class="state">
+    <h3>S1 error(network)</h3>
+    <p>We cannot check tables right now. Call <a href="tel:01632960142">01632 960142</a> and we will book you in.</p>
+  </div>
+</section>
+
+</body>
+</html>

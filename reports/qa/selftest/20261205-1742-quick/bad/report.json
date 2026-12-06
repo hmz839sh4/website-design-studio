@@ -1,0 +1,906 @@
+{
+  "meta": {
+    "tool": "studio-qa",
+    "runId": "bad",
+    "label": "selftest-bad",
+    "baseUrl": "http://localhost:57344/",
+    "targets": [
+      {
+        "url": "http://localhost:57344/",
+        "path": "/",
+        "slug": "home"
+      }
+    ],
+    "checks": [
+      "screenshots",
+      "overflow",
+      "console",
+      "links",
+      "forms",
+      "a11y"
+    ],
+    "skipped": [
+      "lighthouse",
+      "browsers"
+    ],
+    "crawl": null,
+    "startedAt": "2026-12-05 17:42:59",
+    "durationMs": 13966,
+    "versions": {
+      "node": "v24.11.0",
+      "playwright": "1.65.2",
+      "axeCore": "4.14.1",
+      "axeCorePlaywright": "unknown",
+      "lighthouse": "13.7.0",
+      "pixelmatch": "8.0.0"
+    },
+    "chromiumVersion": "159.0.8154.6",
+    "viewports": [
+      "375x812",
+      "390x844",
+      "768x1024",
+      "1024x768",
+      "1440x900",
+      "1920x1080"
+    ],
+    "outDir": "reports/qa/selftest/20261205-1742-quick/bad"
+  },
+  "verdict": {
+    "verdict": "FAIL",
+    "exitCode": 1,
+    "toolErrors": []
+  },
+  "gates": [
+    {
+      "id": "overflow",
+      "title": "No horizontal overflow at any of the six widths",
+      "status": "fail",
+      "evidence": "6 page views at widths 375, 390, 768, 1024, 1440, 1920. 2 with overflow."
+    },
+    {
+      "id": "console",
+      "title": "Zero uncaught console errors and zero failed first-party requests",
+      "status": "fail",
+      "evidence": "1 page(s). Uncaught errors: 1. Console errors: 1. Failed first-party requests: 1."
+    },
+    {
+      "id": "links",
+      "title": "Zero broken internal links",
+      "status": "fail",
+      "evidence": "4 anchors on 1 page(s); 2 distinct internal URLs requested. Broken: 2. Warnings: 1. External links found but not checked: 0."
+    },
+    {
+      "id": "forms",
+      "title": "Every form control labelled",
+      "status": "fail",
+      "evidence": "1 form(s), 1 field(s), 2 button(s) on 1 page(s). Unlabelled: 2. Advisories: 2."
+    },
+    {
+      "id": "axe",
+      "title": "Zero axe violations of impact serious or critical",
+      "status": "fail",
+      "evidence": "axe-core 4.14.1 on 1 page(s) at widths 1440 and 375. Critical: 2. Serious: 3. Moderate: 2. Minor: 0. Needs manual review: 0 rule(s)."
+    },
+    {
+      "id": "keyboard",
+      "title": "Keyboard walk-through completed",
+      "status": "manual",
+      "evidence": "Not decided by this tool. Tab-order evidence was captured (axe/*-taborder.json) with 2 flag(s) to check by hand. The walk-through is done by a person or agent following the accessibility-audit skill."
+    },
+    {
+      "id": "judged",
+      "title": "No judged criterion scored below 3",
+      "status": "manual",
+      "evidence": "Scored by the Design Critic from the screenshots of this run (10-critique/critique-r<N>.md)."
+    }
+  ],
+  "facts": [
+    {
+      "url": "http://localhost:57344/",
+      "path": "/",
+      "status": 200,
+      "title": "Broken fixture",
+      "lang": null,
+      "description": null,
+      "viewportMeta": "width=device-width, initial-scale=1",
+      "viewportOk": true,
+      "h1Count": 1,
+      "h1": "Broken fixture",
+      "canonical": null,
+      "hasMain": false,
+      "documentHeight": 1473
+    }
+  ],
+  "results": {
+    "screenshots": {
+      "count": 12,
+      "widths": [
+        375,
+        390,
+        768,
+        1024,
+        1440,
+        1920
+      ],
+      "failed": 0,
+      "pass": true
+    },
+    "overflow": {
+      "checked": 6,
+      "widths": [
+        375,
+        390,
+        768,
+        1024,
+        1440,
+        1920
+      ],
+      "failures": [
+        {
+          "url": "http://localhost:57344/",
+          "width": 375,
+          "scrollWidth": 680,
+          "overBy": 305,
+          "offenders": [
+            {
+              "selector": "body > div.wide",
+              "right": 680,
+              "width": 664,
+              "overBy": 305
+            }
+          ]
+        },
+        {
+          "url": "http://localhost:57344/",
+          "width": 390,
+          "scrollWidth": 680,
+          "overBy": 290,
+          "offenders": [
+            {
+              "selector": "body > div.wide",
+              "right": 680,
+              "width": 664,
+              "overBy": 290
+            }
+          ]
+        }
+      ],
+      "maskedWarnings": [],
+      "viewportMetaMissing": [],
+      "loadErrors": [],
+      "pass": false
+    },
+    "console": {
+      "pagesChecked": 1,
+      "pageErrors": [
+        {
+          "page": "http://localhost:57344/",
+          "message": "Planted uncaught error from the bad fixture",
+          "widths": [
+            375,
+            390,
+            768,
+            1024,
+            1440,
+            1920
+          ]
+        }
+      ],
+      "consoleErrors": [
+        {
+          "page": "http://localhost:57344/",
+          "text": "Planted console error from the bad fixture",
+          "source": "http://localhost:57344/:38",
+          "widths": [
+            375,
+            390,
+            768,
+            1024,
+            1440,
+            1920
+          ]
+        }
+      ],
+      "resourceMessages": [
+        {
+          "page": "http://localhost:57344/",
+          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "source": "http://localhost:57344/missing-photo.png:0",
+          "widths": [
+            375,
+            390,
+            768,
+            1024,
+            1440,
+            1920
+          ]
+        }
+      ],
+      "firstPartyFailed": [
+        {
+          "page": "http://localhost:57344/",
+          "url": "http://localhost:57344/missing-photo.png",
+          "status": 404,
+          "reason": "HTTP 404",
+          "type": "image",
+          "widths": [
+            375,
+            390,
+            768,
+            1024,
+            1440,
+            1920
+          ]
+        }
+      ],
+      "thirdPartyFailed": [],
+      "loadErrors": [],
+      "pass": false
+    },
+    "links": {
+      "pagesChecked": 1,
+      "totalAnchors": 4,
+      "internalChecked": 2,
+      "externalFound": 0,
+      "externalChecked": false,
+      "skippedSchemes": 0,
+      "broken": [
+        {
+          "page": "http://localhost:57344/",
+          "href": "#nowhere",
+          "text": "A link to an anchor that is not there",
+          "status": null,
+          "reason": "In-page anchor target not found"
+        },
+        {
+          "page": "http://localhost:57344/",
+          "href": "/page-that-does-not-exist.html",
+          "text": "A link to a page that is not there",
+          "status": 404,
+          "reason": "HTTP 404"
+        }
+      ],
+      "warnings": [
+        {
+          "page": "http://localhost:57344/",
+          "href": "(no href)",
+          "text": "An anchor with no destination",
+          "reason": "Anchor without href: not a link and not keyboard focusable. Use a button for actions."
+        }
+      ],
+      "external": {
+        "checked": 0,
+        "problems": []
+      },
+      "pageErrors": [],
+      "discovered": [
+        "http://localhost:57344/"
+      ],
+      "pass": false
+    },
+    "forms": {
+      "pagesChecked": 1,
+      "forms": 1,
+      "fields": 1,
+      "buttons": 2,
+      "unlabelled": [
+        {
+          "page": "http://localhost:57344/",
+          "selector": "body > form > input",
+          "kind": "field",
+          "type": "text",
+          "reason": "Placeholder only (\"Email\"): a placeholder disappears on input and is not a label"
+        },
+        {
+          "page": "http://localhost:57344/",
+          "selector": "body > form > button.icon:nth-of-type(1)",
+          "kind": "button",
+          "type": "button",
+          "reason": "Button has no accessible name"
+        }
+      ],
+      "advisories": [
+        {
+          "page": "http://localhost:57344/",
+          "selector": "body > form > input",
+          "note": "Looks like an email field but type is \"text\": use type=\"email\"."
+        },
+        {
+          "page": "http://localhost:57344/",
+          "selector": "body > form > input",
+          "note": "Collects personal data without an autocomplete attribute (WCAG 2.2 SC 1.3.5 Identify Input Purpose, level AA)."
+        }
+      ],
+      "pageErrors": [],
+      "pages": [
+        {
+          "url": "http://localhost:57344/",
+          "forms": [
+            {
+              "selector": "body > form",
+              "action": "/",
+              "method": "get",
+              "fields": 1,
+              "hasSubmit": true,
+              "novalidate": false
+            }
+          ],
+          "controls": [
+            {
+              "kind": "field",
+              "selector": "body > form > input",
+              "tag": "input",
+              "type": "text",
+              "name": "email",
+              "label": "Email",
+              "labelSource": "placeholder",
+              "labelled": false,
+              "required": false,
+              "autocomplete": null,
+              "inForm": true,
+              "advisories": [
+                "Looks like an email field but type is \"text\": use type=\"email\".",
+                "Collects personal data without an autocomplete attribute (WCAG 2.2 SC 1.3.5 Identify Input Purpose, level AA)."
+              ]
+            },
+            {
+              "kind": "button",
+              "selector": "body > form > button.icon:nth-of-type(1)",
+              "tag": "button",
+              "type": "button",
+              "name": null,
+              "label": "",
+              "labelSource": "none",
+              "labelled": false,
+              "required": false,
+              "autocomplete": null,
+              "inForm": true,
+              "advisories": []
+            },
+            {
+              "kind": "button",
+              "selector": "body > form > button:nth-of-type(2)",
+              "tag": "button",
+              "type": "submit",
+              "name": null,
+              "label": "Send",
+              "labelSource": "content",
+              "labelled": true,
+              "required": false,
+              "autocomplete": null,
+              "inForm": true,
+              "advisories": []
+            }
+          ],
+          "hiddenSkipped": 0
+        }
+      ],
+      "pass": false
+    },
+    "a11y": {
+      "pagesChecked": 1,
+      "widths": [
+        1440,
+        375
+      ],
+      "tags": [
+        "wcag2a",
+        "wcag2aa",
+        "wcag21a",
+        "wcag21aa",
+        "wcag22aa",
+        "best-practice"
+      ],
+      "axeVersion": "4.14.1",
+      "counts": {
+        "critical": 2,
+        "serious": 3,
+        "moderate": 2,
+        "minor": 0
+      },
+      "violations": [
+        {
+          "page": "http://localhost:57344/",
+          "id": "button-name",
+          "impact": "critical",
+          "help": "Buttons must have discernible text",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=playwright",
+          "wcag": [
+            "4.1.2"
+          ],
+          "bestPracticeOnly": false,
+          "nodes": 1,
+          "examples": [
+            {
+              "target": ".icon",
+              "summary": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty E"
+            }
+          ],
+          "widths": [
+            1440,
+            375
+          ]
+        },
+        {
+          "page": "http://localhost:57344/",
+          "id": "image-alt",
+          "impact": "critical",
+          "help": "Images must have alternative text",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=playwright",
+          "wcag": [
+            "1.1.1"
+          ],
+          "bestPracticeOnly": false,
+          "nodes": 1,
+          "examples": [
+            {
+              "target": "img",
+              "summary": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribut"
+            }
+          ],
+          "widths": [
+            1440,
+            375
+          ]
+        },
+        {
+          "page": "http://localhost:57344/",
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+          "wcag": [
+            "1.4.3"
+          ],
+          "bestPracticeOnly": false,
+          "nodes": 1,
+          "examples": [
+            {
+              "target": ".faint",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.74 (foreground color: #c4c4c4, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ],
+          "widths": [
+            1440,
+            375
+          ]
+        },
+        {
+          "page": "http://localhost:57344/",
+          "id": "html-has-lang",
+          "impact": "serious",
+          "help": "<html> element must have a lang attribute",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/html-has-lang?application=playwright",
+          "wcag": [
+            "3.1.1"
+          ],
+          "bestPracticeOnly": false,
+          "nodes": 1,
+          "examples": [
+            {
+              "target": "html",
+              "summary": "Fix any of the following: The <html> element does not have a lang attribute"
+            }
+          ],
+          "widths": [
+            1440,
+            375
+          ]
+        },
+        {
+          "page": "http://localhost:57344/",
+          "id": "tabindex",
+          "impact": "serious",
+          "help": "Elements should not have tabindex greater than zero",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/tabindex?application=playwright",
+          "wcag": [],
+          "bestPracticeOnly": true,
+          "nodes": 1,
+          "examples": [
+            {
+              "target": "a[href=\"/\"]",
+              "summary": "Fix any of the following: Element has a tabindex greater than 0"
+            }
+          ],
+          "widths": [
+            1440,
+            375
+          ]
+        },
+        {
+          "page": "http://localhost:57344/",
+          "id": "landmark-one-main",
+          "impact": "moderate",
+          "help": "Document should have one main landmark",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-one-main?application=playwright",
+          "wcag": [],
+          "bestPracticeOnly": true,
+          "nodes": 1,
+          "examples": [
+            {
+              "target": "html",
+              "summary": "Fix all of the following: Document does not have a main landmark"
+            }
+          ],
+          "widths": [
+            1440,
+            375
+          ]
+        },
+        {
+          "page": "http://localhost:57344/",
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=playwright",
+          "wcag": [],
+          "bestPracticeOnly": true,
+          "nodes": 7,
+          "examples": [
+            {
+              "target": "h1",
+              "summary": "Fix any of the following: Some page content is not contained by landmarks"
+            },
+            {
+              "target": "p:nth-child(2)",
+              "summary": "Fix any of the following: Some page content is not contained by landmarks"
+            },
+            {
+              "target": "div",
+              "summary": "Fix any of the following: Some page content is not contained by landmarks"
+            },
+            {
+              "target": ".faint",
+              "summary": "Fix any of the following: Some page content is not contained by landmarks"
+            },
+            {
+              "target": "img",
+              "summary": "Fix any of the following: Some page content is not contained by landmarks"
+            }
+          ],
+          "widths": [
+            1440,
+            375
+          ]
+        }
+      ],
+      "incompleteIds": [],
+      "keyboardFlags": [
+        {
+          "page": "http://localhost:57344/",
+          "width": 1440,
+          "type": "positive-tabindex",
+          "selector": "body > p:nth-of-type(3) > a:nth-of-type(4)",
+          "note": "tabindex=\"5\" overrides the natural order."
+        },
+        {
+          "page": "http://localhost:57344/",
+          "width": 375,
+          "type": "positive-tabindex",
+          "selector": "body > p:nth-of-type(3) > a:nth-of-type(4)",
+          "note": "tabindex=\"5\" overrides the natural order."
+        }
+      ],
+      "pages": [
+        {
+          "url": "http://localhost:57344/",
+          "slug": "home",
+          "width": 1440,
+          "axeVersion": "4.14.1",
+          "violations": [
+            {
+              "id": "button-name",
+              "impact": "critical",
+              "help": "Buttons must have discernible text",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=playwright",
+              "wcag": [
+                "4.1.2"
+              ],
+              "bestPracticeOnly": false,
+              "nodes": 1,
+              "examples": [
+                {
+                  "target": ".icon",
+                  "summary": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty E"
+                }
+              ]
+            },
+            {
+              "id": "color-contrast",
+              "impact": "serious",
+              "help": "Elements must meet minimum color contrast ratio thresholds",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+              "wcag": [
+                "1.4.3"
+              ],
+              "bestPracticeOnly": false,
+              "nodes": 1,
+              "examples": [
+                {
+                  "target": ".faint",
+                  "summary": "Fix any of the following: Element has insufficient color contrast of 1.74 (foreground color: #c4c4c4, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+                }
+              ]
+            },
+            {
+              "id": "html-has-lang",
+              "impact": "serious",
+              "help": "<html> element must have a lang attribute",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/html-has-lang?application=playwright",
+              "wcag": [
+                "3.1.1"
+              ],
+              "bestPracticeOnly": false,
+              "nodes": 1,
+              "examples": [
+                {
+                  "target": "html",
+                  "summary": "Fix any of the following: The <html> element does not have a lang attribute"
+                }
+              ]
+            },
+            {
+              "id": "image-alt",
+              "impact": "critical",
+              "help": "Images must have alternative text",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=playwright",
+              "wcag": [
+                "1.1.1"
+              ],
+              "bestPracticeOnly": false,
+              "nodes": 1,
+              "examples": [
+                {
+                  "target": "img",
+                  "summary": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribut"
+                }
+              ]
+            },
+            {
+              "id": "landmark-one-main",
+              "impact": "moderate",
+              "help": "Document should have one main landmark",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-one-main?application=playwright",
+              "wcag": [],
+              "bestPracticeOnly": true,
+              "nodes": 1,
+              "examples": [
+                {
+                  "target": "html",
+                  "summary": "Fix all of the following: Document does not have a main landmark"
+                }
+              ]
+            },
+            {
+              "id": "region",
+              "impact": "moderate",
+              "help": "All page content should be contained by landmarks",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=playwright",
+              "wcag": [],
+              "bestPracticeOnly": true,
+              "nodes": 7,
+              "examples": [
+                {
+                  "target": "h1",
+                  "summary": "Fix any of the following: Some page content is not contained by landmarks"
+                },
+                {
+                  "target": "p:nth-child(2)",
+                  "summary": "Fix any of the following: Some page content is not contained by landmarks"
+                },
+                {
+                  "target": "div",
+                  "summary": "Fix any of the following: Some page content is not contained by landmarks"
+                },
+                {
+                  "target": ".faint",
+                  "summary": "Fix any of the following: Some page content is not contained by landmarks"
+                },
+                {
+                  "target": "img",
+                  "summary": "Fix any of the following: Some page content is not contained by landmarks"
+                }
+              ]
+            },
+            {
+              "id": "tabindex",
+              "impact": "serious",
+              "help": "Elements should not have tabindex greater than zero",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/tabindex?application=playwright",
+              "wcag": [],
+              "bestPracticeOnly": true,
+              "nodes": 1,
+              "examples": [
+                {
+                  "target": "a[href=\"/\"]",
+                  "summary": "Fix any of the following: Element has a tabindex greater than 0"
+                }
+              ]
+            }
+          ],
+          "incomplete": [],
+          "passes": 18,
+          "rawFile": "axe/home-1440.json",
+          "keyboard": {
+            "focusableCount": 6,
+            "stops": 6,
+            "reachedLimit": false,
+            "firstStop": {
+              "selector": "body > p:nth-of-type(3) > a:nth-of-type(4)",
+              "name": "A link with a positive tabindex"
+            },
+            "skipLinkFirst": false,
+            "flags": [
+              {
+                "type": "positive-tabindex",
+                "selector": "body > p:nth-of-type(3) > a:nth-of-type(4)",
+                "note": "tabindex=\"5\" overrides the natural order."
+              }
+            ],
+            "file": "axe/home-1440-taborder.json"
+          }
+        },
+        {
+          "url": "http://localhost:57344/",
+          "slug": "home",
+          "width": 375,
+          "axeVersion": "4.14.1",
+          "violations": [
+            {
+              "id": "button-name",
+              "impact": "critical",
+              "help": "Buttons must have discernible text",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=playwright",
+              "wcag": [
+                "4.1.2"
+              ],
+              "bestPracticeOnly": false,
+              "nodes": 1,
+              "examples": [
+                {
+                  "target": ".icon",
+                  "summary": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty E"
+                }
+              ]
+            },
+            {
+              "id": "color-contrast",
+              "impact": "serious",
+              "help": "Elements must meet minimum color contrast ratio thresholds",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+              "wcag": [
+                "1.4.3"
+              ],
+              "bestPracticeOnly": false,
+              "nodes": 1,
+              "examples": [
+                {
+                  "target": ".faint",
+                  "summary": "Fix any of the following: Element has insufficient color contrast of 1.74 (foreground color: #c4c4c4, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+                }
+              ]
+            },
+            {
+              "id": "html-has-lang",
+              "impact": "serious",
+              "help": "<html> element must have a lang attribute",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/html-has-lang?application=playwright",
+              "wcag": [
+                "3.1.1"
+              ],
+              "bestPracticeOnly": false,
+              "nodes": 1,
+              "examples": [
+                {
+                  "target": "html",
+                  "summary": "Fix any of the following: The <html> element does not have a lang attribute"
+                }
+              ]
+            },
+            {
+              "id": "image-alt",
+              "impact": "critical",
+              "help": "Images must have alternative text",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=playwright",
+              "wcag": [
+                "1.1.1"
+              ],
+              "bestPracticeOnly": false,
+              "nodes": 1,
+              "examples": [
+                {
+                  "target": "img",
+                  "summary": "Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribut"
+                }
+              ]
+            },
+            {
+              "id": "landmark-one-main",
+              "impact": "moderate",
+              "help": "Document should have one main landmark",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-one-main?application=playwright",
+              "wcag": [],
+              "bestPracticeOnly": true,
+              "nodes": 1,
+              "examples": [
+                {
+                  "target": "html",
+                  "summary": "Fix all of the following: Document does not have a main landmark"
+                }
+              ]
+            },
+            {
+              "id": "region",
+              "impact": "moderate",
+              "help": "All page content should be contained by landmarks",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=playwright",
+              "wcag": [],
+              "bestPracticeOnly": true,
+              "nodes": 7,
+              "examples": [
+                {
+                  "target": "h1",
+                  "summary": "Fix any of the following: Some page content is not contained by landmarks"
+                },
+                {
+                  "target": "p:nth-child(2)",
+                  "summary": "Fix any of the following: Some page content is not contained by landmarks"
+                },
+                {
+                  "target": "div",
+                  "summary": "Fix any of the following: Some page content is not contained by landmarks"
+                },
+                {
+                  "target": ".faint",
+                  "summary": "Fix any of the following: Some page content is not contained by landmarks"
+                },
+                {
+                  "target": "img",
+                  "summary": "Fix any of the following: Some page content is not contained by landmarks"
+                }
+              ]
+            },
+            {
+              "id": "tabindex",
+              "impact": "serious",
+              "help": "Elements should not have tabindex greater than zero",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/tabindex?application=playwright",
+              "wcag": [],
+              "bestPracticeOnly": true,
+              "nodes": 1,
+              "examples": [
+                {
+                  "target": "a[href=\"/\"]",
+                  "summary": "Fix any of the following: Element has a tabindex greater than 0"
+                }
+              ]
+            }
+          ],
+          "incomplete": [],
+          "passes": 18,
+          "rawFile": "axe/home-375.json",
+          "keyboard": {
+            "focusableCount": 6,
+            "stops": 6,
+            "reachedLimit": false,
+            "firstStop": {
+              "selector": "body > p:nth-of-type(3) > a:nth-of-type(4)",
+              "name": "A link with a positive tabindex"
+            },
+            "skipLinkFirst": false,
+            "flags": [
+              {
+                "type": "positive-tabindex",
+                "selector": "body > p:nth-of-type(3) > a:nth-of-type(4)",
+                "note": "tabindex=\"5\" overrides the natural order."
+              }
+            ],
+            "file": "axe/home-375-taborder.json"
+          }
+        }
+      ],
+      "pageErrors": [],
+      "pass": false
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "pagesChecked": 1,
+  "totalAnchors": 4,
+  "internalChecked": 2,
+  "externalFound": 0,
+  "externalChecked": false,
+  "skippedSchemes": 0,
+  "broken": [
+    {
+      "page": "http://localhost:61042/",
+      "href": "#nowhere",
+      "text": "A link to an anchor that is not there",
+      "status": null,
+      "reason": "In-page anchor target not found"
+    },
+    {
+      "page": "http://localhost:61042/",
+      "href": "/page-that-does-not-exist.html",
+      "text": "A link to a page that is not there",
+      "status": 404,
+      "reason": "HTTP 404"
+    }
+  ],
+  "warnings": [
+    {
+      "page": "http://localhost:61042/",
+      "href": "(no href)",
+      "text": "An anchor with no destination",
+      "reason": "Anchor without href: not a link and not keyboard focusable. Use a button for actions."
+    }
+  ],
+  "external": {
+    "checked": 0,
+    "problems": []
+  },
+  "pageErrors": [],
+  "discovered": [
+    "http://localhost:61042/"
+  ],
+  "pass": false
+}

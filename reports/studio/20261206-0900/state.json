@@ -1,0 +1,333 @@
+{
+  "generated": "2026-12-06T04:00:15.649Z",
+  "root": "C:\\Users\\user\\Website_Design_Studio",
+  "summary": {
+    "pass": 41,
+    "fail": 1,
+    "todo": 11,
+    "warn": 1,
+    "info": 10
+  },
+  "findings": [
+    {
+      "group": "Permissions and approvals",
+      "level": "pass",
+      "text": ".claude/settings.json is valid JSON: 76 allow, 131 ask, 13 deny rules"
+    },
+    {
+      "group": "Permissions and approvals",
+      "level": "pass",
+      "text": "all 7 required deny rules for secret files are present"
+    },
+    {
+      "group": "Permissions and approvals",
+      "level": "pass",
+      "text": "all 26 required ask rules are present (push, publish, deploy, delete, global installs, uploads, Figma writes, mail, sharing)"
+    },
+    {
+      "group": "Permissions and approvals",
+      "level": "pass",
+      "text": "edits to .claude/settings.json, settings.local.json and .mcp.json need the owner (ask rules present)"
+    },
+    {
+      "group": "Permissions and approvals",
+      "level": "pass",
+      "text": "no rule appears twice or in two lists"
+    },
+    {
+      "group": "Permissions and approvals",
+      "level": "pass",
+      "text": "no allow rule pre-approves a whole shell, all edits, a mail or drive connector, or a publishing command"
+    },
+    {
+      "group": "Permissions and approvals",
+      "level": "pass",
+      "text": "only read-only Figma tools are pre-approved"
+    },
+    {
+      "group": "Permissions and approvals",
+      "level": "pass",
+      "text": "no default-mode override: sessions start in Manual and ask for anything not pre-approved"
+    },
+    {
+      "group": "Permissions and approvals",
+      "level": "pass",
+      "text": "no hooks are registered in the project settings (the Impeccable design hook is not installed)"
+    },
+    {
+      "group": "Permissions and approvals",
+      "level": "todo",
+      "text": "allow rule(s) name a script that is not written yet: tools/qa/capture-reference.mjs, tools/studio/new-project.mjs"
+    },
+    {
+      "group": "Permissions and approvals",
+      "level": "pass",
+      "text": "no local settings file overrides the project settings"
+    },
+    {
+      "group": "Telemetry switches",
+      "level": "pass",
+      "text": "all 5 telemetry switches are set: DO_NOT_TRACK, NEXT_TELEMETRY_DISABLED, ASTRO_TELEMETRY_DISABLED, STORYBOOK_DISABLE_TELEMETRY, CHROME_DEVTOOLS_MCP_NO_USAGE_STATISTICS"
+    },
+    {
+      "group": "Telemetry switches",
+      "level": "pass",
+      "text": "Impeccable telemetry is off (.impeccable/config.json)"
+    },
+    {
+      "group": "Telemetry switches",
+      "level": "info",
+      "text": "Claude Code's own telemetry is the owner's setting and is not changed by the studio"
+    },
+    {
+      "group": "MCP servers",
+      "level": "pass",
+      "text": "playwright: cmd /c npx -y @playwright/mcp@latest --headless --isolated"
+    },
+    {
+      "group": "MCP servers",
+      "level": "pass",
+      "text": "chrome-devtools: cmd /c npx -y chrome-devtools-mcp@latest --headless --isolated --no-usage-statistics --no-performance-crux"
+    },
+    {
+      "group": "MCP servers",
+      "level": "pass",
+      "text": "enabledMcpjsonServers matches .mcp.json: playwright, chrome-devtools"
+    },
+    {
+      "group": "MCP servers",
+      "level": "pass",
+      "text": "Gmail, Calendar, Drive and Upwork each have ask rules, and every team agent blocks them (see Agents)"
+    },
+    {
+      "group": "MCP servers",
+      "level": "info",
+      "text": "Figma, Gmail, Calendar, Drive and Upwork are connectors on the owner's Claude account, not project servers: they cannot be removed from here, only gated"
+    },
+    {
+      "group": "Skill listing",
+      "level": "pass",
+      "text": "the 6 skills bundled with UI UX Pro Max are switched off"
+    },
+    {
+      "group": "Skill listing",
+      "level": "pass",
+      "text": "no studio skill is hidden or shortened"
+    },
+    {
+      "group": "Skill listing",
+      "level": "info",
+      "text": "19 public skills are listed by name only; impeccable, emil-design-eng, ask-emil and web-design-guidelines keep their descriptions"
+    },
+    {
+      "group": "Skill listing",
+      "level": "pass",
+      "text": "plugin enabled: frontend-design@claude-plugins-official"
+    },
+    {
+      "group": "Agents",
+      "level": "pass",
+      "text": "all 13 team agents are defined, named correctly, block Gmail, Calendar, Drive and Upwork, and only creative-director, figma-specialist, ui-ux-designer can reach Figma"
+    },
+    {
+      "group": "Agents",
+      "level": "todo",
+      "text": "14 agent preload(s) point at a studio skill that is not written yet (creative-director: design-website, ui-ux-designer: information-architecture, ui-ux-designer: design-system-builder, figma-specialist: figma-specialist, frontend-architect: component-architecture, frontend-developer: responsive-design, motion-designer: micro-interactions, visual-designer: typography-mastery, visual-designer: colour-theory, visual-designer: graphic-design, design-critic: visual-critique, qa-engineer: visual-qa, accessibility-seo-specialist: technical-seo, accessibility-seo-specialist: performance-audit). Those agents start without that skill until it exists"
+    },
+    {
+      "group": "Agents",
+      "level": "info",
+      "text": "5 of 5 Impeccable helper agents are present (internals of that skill, not team members)"
+    },
+    {
+      "group": "Agents",
+      "level": "pass",
+      "text": "UI UX Pro Max: assigned to 1 role(s): visual-designer"
+    },
+    {
+      "group": "Agents",
+      "level": "pass",
+      "text": "Vercel web-design-guidelines: assigned to 3 role(s): frontend-developer, design-critic, accessibility-seo-specialist"
+    },
+    {
+      "group": "Agents",
+      "level": "pass",
+      "text": "Impeccable (Paul Bakaus): assigned to 7 role(s): creative-director, art-director, ui-ux-designer, frontend-developer, motion-designer, design-critic, accessibility-seo-specialist"
+    },
+    {
+      "group": "Agents",
+      "level": "pass",
+      "text": "Taste Skill (Leon Lin): assigned to 5 role(s): creative-director, art-director, ui-ux-designer, visual-designer, design-critic"
+    },
+    {
+      "group": "Agents",
+      "level": "pass",
+      "text": "Emil Kowalski: assigned to 8 role(s): creative-director, ui-ux-designer, frontend-architect, frontend-developer, motion-designer, design-critic, qa-engineer, accessibility-seo-specialist"
+    },
+    {
+      "group": "Skills",
+      "level": "pass",
+      "text": "11 of 30 studio skills are written and pass the authoring standard"
+    },
+    {
+      "group": "Skills",
+      "level": "fail",
+      "text": "studio skill \"accessibility-audit\" fails the authoring standard: SKILL.md is 15392 characters (limit 15000); no reference file in references/; references/report-template.md is named in SKILL.md but does not exist; references/manual-protocol.md is named in SKILL.md but does not exist; references/remediation-patterns.md is named in SKILL.md but does not exist"
+    },
+    {
+      "group": "Skills",
+      "level": "todo",
+      "text": "18 studio skills are not written: typography-mastery, colour-theory, editorial-design, graphic-design, photography-and-imagery, information-architecture, conversion-rate-design, landing-page-optimisation, figma-specialist, design-system-builder, component-architecture, responsive-design, micro-interactions, 3d-and-immersive-web, visual-critique, visual-qa, performance-audit, technical-seo"
+    },
+    {
+      "group": "Skills",
+      "level": "todo",
+      "text": "the design-website workflow skill is not written"
+    },
+    {
+      "group": "Skills",
+      "level": "pass",
+      "text": "UI UX Pro Max: 1 skill installed"
+    },
+    {
+      "group": "Skills",
+      "level": "pass",
+      "text": "Vercel web-design-guidelines: 1 skill installed"
+    },
+    {
+      "group": "Skills",
+      "level": "pass",
+      "text": "Impeccable (Paul Bakaus): 1 skill installed"
+    },
+    {
+      "group": "Skills",
+      "level": "pass",
+      "text": "Taste Skill (Leon Lin): 1 skill installed"
+    },
+    {
+      "group": "Skills",
+      "level": "pass",
+      "text": "Emil Kowalski: 19 skills installed"
+    },
+    {
+      "group": "Skills",
+      "level": "pass",
+      "text": "skills-lock.json records 21 skills with their source commit, and all are on disk"
+    },
+    {
+      "group": "Skills",
+      "level": "info",
+      "text": "design-taste-frontend registers a Stop hook (its finish gate). It acts only where a Taste build is armed"
+    },
+    {
+      "group": "Skills",
+      "level": "pass",
+      "text": "no public skill shares a name with a studio skill"
+    },
+    {
+      "group": "Skills",
+      "level": "pass",
+      "text": "no Taste Skill build is armed at the studio root or near it"
+    },
+    {
+      "group": "Skills",
+      "level": "pass",
+      "text": "no PRODUCT.md or DESIGN.md at the studio root (Impeccable and learn-taste have not written there)"
+    },
+    {
+      "group": "Rules, documents and tools",
+      "level": "pass",
+      "text": "all 7 rule files are present"
+    },
+    {
+      "group": "Rules, documents and tools",
+      "level": "todo",
+      "text": "Studio documents: 4 of 5 present. Not written: README.md"
+    },
+    {
+      "group": "Rules, documents and tools",
+      "level": "todo",
+      "text": "QA toolkit: 10 of 12 present. Not written: tools/qa/capture-reference.mjs, tools/qa/README.md"
+    },
+    {
+      "group": "Rules, documents and tools",
+      "level": "todo",
+      "text": "Studio tools: 4 of 5 present. Not written: tools/studio/new-project.mjs"
+    },
+    {
+      "group": "Rules, documents and tools",
+      "level": "todo",
+      "text": "Reference system: 0 of 5 present. Not written: references/README.md, references/SOURCES.md, references/INDEX.md, references/index.json, references/_template/reference.md"
+    },
+    {
+      "group": "Rules, documents and tools",
+      "level": "todo",
+      "text": "Project scaffolding: 1 of 2 present. Not written: projects/_template/PROJECT.md"
+    },
+    {
+      "group": "Rules, documents and tools",
+      "level": "todo",
+      "text": "Reports: 0 of 1 present. Not written: reports/environment-audit.md"
+    },
+    {
+      "group": "Rules, documents and tools",
+      "level": "pass",
+      "text": "QA toolkit dependencies are installed in tools/qa (project level, nothing global)"
+    },
+    {
+      "group": "Knowledge base and references",
+      "level": "todo",
+      "text": "0 of 15 design knowledge documents are written"
+    },
+    {
+      "group": "Knowledge base and references",
+      "level": "pass",
+      "text": "all 12 reference category folders exist"
+    },
+    {
+      "group": "Knowledge base and references",
+      "level": "info",
+      "text": "0 reference entries in the library"
+    },
+    {
+      "group": "Git and secrets hygiene",
+      "level": "pass",
+      "text": "git repository on branch main, last commit: 6765d96 checkpoint: studio state before the 6 December configuration and skill additions"
+    },
+    {
+      "group": "Git and secrets hygiene",
+      "level": "warn",
+      "text": "47 path(s) changed since the last commit. Commit a checkpoint"
+    },
+    {
+      "group": "Git and secrets hygiene",
+      "level": "info",
+      "text": "no git remote is configured, so nothing can be pushed anywhere"
+    },
+    {
+      "group": "Git and secrets hygiene",
+      "level": "pass",
+      "text": "none of the 352 tracked files is a secret file (.env, key, certificate, credential)"
+    },
+    {
+      "group": "Git and secrets hygiene",
+      "level": "pass",
+      "text": ".gitignore covers secret files, local settings, dependencies and Taste Skill build state"
+    },
+    {
+      "group": "Not checkable from here",
+      "level": "info",
+      "text": "Folder trust: Claude Code ignores this file's allow rules until the owner accepts the trust dialog for this folder. To check, open a terminal here and run \"claude\": no trust question means the folder is trusted. Deny and ask rules, the env block and skills apply either way"
+    },
+    {
+      "group": "Not checkable from here",
+      "level": "info",
+      "text": "Bloks: agent approval modes, the room and which agents exist are set in Bloks, not in these files"
+    },
+    {
+      "group": "Not checkable from here",
+      "level": "info",
+      "text": "The owner's Claude account also syncs an older Impeccable (anthropic-skills:impeccable). Only the owner can remove it, in the claude.ai skills settings"
+    }
+  ]
+}

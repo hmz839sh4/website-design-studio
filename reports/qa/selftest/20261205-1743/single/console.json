@@ -1,0 +1,67 @@
+{
+  "pagesChecked": 1,
+  "pageErrors": [
+    {
+      "page": "http://localhost:61042/",
+      "message": "Planted uncaught error from the bad fixture",
+      "widths": [
+        375,
+        390,
+        768,
+        1024,
+        1440,
+        1920
+      ]
+    }
+  ],
+  "consoleErrors": [
+    {
+      "page": "http://localhost:61042/",
+      "text": "Planted console error from the bad fixture",
+      "source": "http://localhost:61042/:38",
+      "widths": [
+        375,
+        390,
+        768,
+        1024,
+        1440,
+        1920
+      ]
+    }
+  ],
+  "resourceMessages": [
+    {
+      "page": "http://localhost:61042/",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "source": "http://localhost:61042/missing-photo.png:0",
+      "widths": [
+        375,
+        390,
+        768,
+        1024,
+        1440,
+        1920
+      ]
+    }
+  ],
+  "firstPartyFailed": [
+    {
+      "page": "http://localhost:61042/",
+      "url": "http://localhost:61042/missing-photo.png",
+      "status": 404,
+      "reason": "HTTP 404",
+      "type": "image",
+      "widths": [
+        375,
+        390,
+        768,
+        1024,
+        1440,
+        1920
+      ]
+    }
+  ],
+  "thirdPartyFailed": [],
+  "loadErrors": [],
+  "pass": false
+}

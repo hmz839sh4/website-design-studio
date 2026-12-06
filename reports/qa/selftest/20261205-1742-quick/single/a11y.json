@@ -1,0 +1,73 @@
+{
+  "pagesChecked": 1,
+  "widths": [
+    1440,
+    375
+  ],
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22aa",
+    "best-practice"
+  ],
+  "axeVersion": "4.14.1",
+  "counts": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0
+  },
+  "violations": [],
+  "incompleteIds": [],
+  "keyboardFlags": [],
+  "pages": [
+    {
+      "url": "http://localhost:57343/",
+      "slug": "home",
+      "width": 1440,
+      "axeVersion": "4.14.1",
+      "violations": [],
+      "incomplete": [],
+      "passes": 35,
+      "rawFile": "axe/home-1440.json",
+      "keyboard": {
+        "focusableCount": 7,
+        "stops": 7,
+        "reachedLimit": false,
+        "firstStop": {
+          "selector": "body > a.skip",
+          "name": "Skip to content"
+        },
+        "skipLinkFirst": true,
+        "flags": [],
+        "file": "axe/home-1440-taborder.json"
+      }
+    },
+    {
+      "url": "http://localhost:57343/",
+      "slug": "home",
+      "width": 375,
+      "axeVersion": "4.14.1",
+      "violations": [],
+      "incomplete": [],
+      "passes": 35,
+      "rawFile": "axe/home-375.json",
+      "keyboard": {
+        "focusableCount": 7,
+        "stops": 7,
+        "reachedLimit": false,
+        "firstStop": {
+          "selector": "body > a.skip",
+          "name": "Skip to content"
+        },
+        "skipLinkFirst": true,
+        "flags": [],
+        "file": "axe/home-375-taborder.json"
+      }
+    }
+  ],
+  "pageErrors": [],
+  "pass": true
+}

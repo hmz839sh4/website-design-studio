@@ -1,0 +1,81 @@
+{
+  "url": "http://localhost:61041/",
+  "widths": [
+    375,
+    1440
+  ],
+  "overflow": {
+    "checked": 2,
+    "widths": [
+      375,
+      1440
+    ],
+    "failures": [],
+    "maskedWarnings": [],
+    "viewportMetaMissing": [],
+    "loadErrors": [],
+    "pass": true
+  },
+  "views": [
+    {
+      "url": "http://localhost:61041/",
+      "width": 375,
+      "height": 812,
+      "status": 200,
+      "error": null,
+      "screenshots": {
+        "full": "home-375.png",
+        "fold": "home-375-fold.png"
+      },
+      "overflow": {
+        "viewportWidth": 375,
+        "scrollWidth": 375,
+        "exceeds": false,
+        "masked": false,
+        "offenders": []
+      },
+      "facts": {
+        "title": "Hollow Press: letterpress printing in small runs",
+        "lang": "en-GB",
+        "description": "Hollow Press is a fictional letterpress workshop used as a test fixture for the studio QA toolkit.",
+        "viewportMeta": "width=device-width, initial-scale=1",
+        "viewportOk": true,
+        "h1Count": 1,
+        "h1": "Printed slowly, on purpose.",
+        "canonical": null,
+        "hasMain": true,
+        "documentHeight": 1841
+      }
+    },
+    {
+      "url": "http://localhost:61041/",
+      "width": 1440,
+      "height": 900,
+      "status": 200,
+      "error": null,
+      "screenshots": {
+        "full": "home-1440.png",
+        "fold": "home-1440-fold.png"
+      },
+      "overflow": {
+        "viewportWidth": 1440,
+        "scrollWidth": 1440,
+        "exceeds": false,
+        "masked": false,
+        "offenders": []
+      },
+      "facts": {
+        "title": "Hollow Press: letterpress printing in small runs",
+        "lang": "en-GB",
+        "description": "Hollow Press is a fictional letterpress workshop used as a test fixture for the studio QA toolkit.",
+        "viewportMeta": "width=device-width, initial-scale=1",
+        "viewportOk": true,
+        "h1Count": 1,
+        "h1": "Printed slowly, on purpose.",
+        "canonical": null,
+        "hasMain": true,
+        "documentHeight": 1673
+      }
+    }
+  ]
+}

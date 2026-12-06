@@ -1,0 +1,22 @@
+QA run bad
+  site    http://localhost:57344/
+  output  reports/qa/selftest/20261205-1742-quick/bad
+  checks  screenshots, overflow, console, links, forms, a11y   (not run: lighthouse, browsers)
+  pages   /
+  [ok] screenshots: 12 files at 6 widths
+  [fail] overflow: 2 overflowing of 6 page views
+  [fail] console: 1 uncaught, 1 console errors, 1 failed first-party requests
+  [fail] links: 2 broken of 2 internal URLs
+  [fail] forms: 2 unlabelled of 3 controls
+  [fail] a11y (axe): 2 critical, 3 serious, 2 moderate, 0 minor
+
+  FAIL     No horizontal overflow at any of the six widths
+  FAIL     Zero uncaught console errors and zero failed first-party requests
+  FAIL     Zero broken internal links
+  FAIL     Every form control labelled
+  FAIL     Zero axe violations of impact serious or critical
+  MANUAL   Keyboard walk-through completed
+  MANUAL   No judged criterion scored below 3
+
+Verdict: FAIL
+Report:  reports/qa/selftest/20261205-1742-quick/bad/report.md

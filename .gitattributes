@@ -1,0 +1,12 @@
+# Keep every text file LF in the working tree, on every platform.
+# Skill launchers are shell scripts and must not gain CRLF line endings.
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.woff2 binary
+*.ico binary

@@ -1,0 +1,835 @@
+{
+  "meta": {
+    "tool": "studio-qa",
+    "runId": "good",
+    "label": "selftest-good",
+    "baseUrl": "http://localhost:61041/",
+    "targets": [
+      {
+        "url": "http://localhost:61041/",
+        "path": "/",
+        "slug": "home"
+      },
+      {
+        "url": "http://localhost:61041/contact.html",
+        "path": "/contact.html",
+        "slug": "contact"
+      }
+    ],
+    "checks": [
+      "screenshots",
+      "overflow",
+      "console",
+      "links",
+      "forms",
+      "a11y",
+      "lighthouse",
+      "browsers"
+    ],
+    "skipped": [],
+    "crawl": null,
+    "startedAt": "2026-12-05 17:43:40",
+    "durationMs": 71152,
+    "versions": {
+      "node": "v24.11.0",
+      "playwright": "1.65.2",
+      "axeCore": "4.14.1",
+      "axeCorePlaywright": "unknown",
+      "lighthouse": "13.7.0",
+      "pixelmatch": "8.0.0"
+    },
+    "chromiumVersion": "159.0.8154.6",
+    "viewports": [
+      "375x812",
+      "390x844",
+      "768x1024",
+      "1024x768",
+      "1440x900",
+      "1920x1080"
+    ],
+    "outDir": "reports/qa/selftest/20261205-1743/good"
+  },
+  "verdict": {
+    "verdict": "PASS (automated gates only)",
+    "exitCode": 0,
+    "toolErrors": []
+  },
+  "gates": [
+    {
+      "id": "overflow",
+      "title": "No horizontal overflow at any of the six widths",
+      "status": "pass",
+      "evidence": "12 page views at widths 375, 390, 768, 1024, 1440, 1920. None overflow."
+    },
+    {
+      "id": "console",
+      "title": "Zero uncaught console errors and zero failed first-party requests",
+      "status": "pass",
+      "evidence": "2 page(s). Uncaught errors: 0. Console errors: 0. Failed first-party requests: 0."
+    },
+    {
+      "id": "links",
+      "title": "Zero broken internal links",
+      "status": "pass",
+      "evidence": "12 anchors on 2 page(s); 2 distinct internal URLs requested. Broken: 0. Warnings: 0. External links found but not checked: 1."
+    },
+    {
+      "id": "forms",
+      "title": "Every form control labelled",
+      "status": "pass",
+      "evidence": "1 form(s), 3 field(s), 1 button(s) on 2 page(s). Unlabelled: 0. Advisories: 0."
+    },
+    {
+      "id": "axe",
+      "title": "Zero axe violations of impact serious or critical",
+      "status": "pass",
+      "evidence": "axe-core 4.14.1 on 2 page(s) at widths 1440 and 375. Critical: 0. Serious: 0. Moderate: 0. Minor: 0. Needs manual review: 0 rule(s)."
+    },
+    {
+      "id": "keyboard",
+      "title": "Keyboard walk-through completed",
+      "status": "manual",
+      "evidence": "Not decided by this tool. Tab-order evidence was captured (axe/*-taborder.json) with 0 flag(s) to check by hand. The walk-through is done by a person or agent following the accessibility-audit skill."
+    },
+    {
+      "id": "judged",
+      "title": "No judged criterion scored below 3",
+      "status": "manual",
+      "evidence": "Scored by the Design Critic from the screenshots of this run (10-critique/critique-r<N>.md)."
+    }
+  ],
+  "facts": [
+    {
+      "url": "http://localhost:61041/",
+      "path": "/",
+      "status": 200,
+      "title": "Hollow Press: letterpress printing in small runs",
+      "lang": "en-GB",
+      "description": "Hollow Press is a fictional letterpress workshop used as a test fixture for the studio QA toolkit.",
+      "viewportMeta": "width=device-width, initial-scale=1",
+      "viewportOk": true,
+      "h1Count": 1,
+      "h1": "Printed slowly, on purpose.",
+      "canonical": null,
+      "hasMain": true,
+      "documentHeight": 1841
+    },
+    {
+      "url": "http://localhost:61041/contact.html",
+      "path": "/contact.html",
+      "status": 200,
+      "title": "Contact Hollow Press",
+      "lang": "en-GB",
+      "description": "Ask Hollow Press about a letterpress job. A fictional contact page used as a test fixture.",
+      "viewportMeta": "width=device-width, initial-scale=1",
+      "viewportOk": true,
+      "h1Count": 1,
+      "h1": "Ask about a job.",
+      "canonical": null,
+      "hasMain": true,
+      "documentHeight": 1139
+    }
+  ],
+  "results": {
+    "screenshots": {
+      "count": 24,
+      "widths": [
+        375,
+        390,
+        768,
+        1024,
+        1440,
+        1920
+      ],
+      "failed": 0,
+      "pass": true
+    },
+    "overflow": {
+      "checked": 12,
+      "widths": [
+        375,
+        390,
+        768,
+        1024,
+        1440,
+        1920
+      ],
+      "failures": [],
+      "maskedWarnings": [],
+      "viewportMetaMissing": [],
+      "loadErrors": [],
+      "pass": true
+    },
+    "console": {
+      "pagesChecked": 2,
+      "pageErrors": [],
+      "consoleErrors": [],
+      "resourceMessages": [],
+      "firstPartyFailed": [],
+      "thirdPartyFailed": [],
+      "loadErrors": [],
+      "pass": true
+    },
+    "links": {
+      "pagesChecked": 2,
+      "totalAnchors": 12,
+      "internalChecked": 2,
+      "externalFound": 1,
+      "externalChecked": false,
+      "skippedSchemes": 0,
+      "broken": [],
+      "warnings": [],
+      "external": {
+        "checked": 0,
+        "problems": []
+      },
+      "pageErrors": [],
+      "discovered": [
+        "http://localhost:61041/contact.html",
+        "http://localhost:61041/"
+      ],
+      "pass": true
+    },
+    "forms": {
+      "pagesChecked": 2,
+      "forms": 1,
+      "fields": 3,
+      "buttons": 1,
+      "unlabelled": [],
+      "advisories": [],
+      "pageErrors": [],
+      "pages": [
+        {
+          "url": "http://localhost:61041/",
+          "forms": [],
+          "controls": [],
+          "hiddenSkipped": 0
+        },
+        {
+          "url": "http://localhost:61041/contact.html",
+          "forms": [
+            {
+              "selector": "main#main > form",
+              "action": "/thanks.html",
+              "method": "get",
+              "fields": 3,
+              "hasSubmit": true,
+              "novalidate": false
+            }
+          ],
+          "controls": [
+            {
+              "kind": "field",
+              "selector": "input#name",
+              "tag": "input",
+              "type": "text",
+              "name": "name",
+              "label": "Your name",
+              "labelSource": "label",
+              "labelled": true,
+              "required": true,
+              "autocomplete": "name",
+              "inForm": true,
+              "advisories": []
+            },
+            {
+              "kind": "field",
+              "selector": "input#email",
+              "tag": "input",
+              "type": "email",
+              "name": "email",
+              "label": "Email address We only use it to reply.",
+              "labelSource": "label",
+              "labelled": true,
+              "required": true,
+              "autocomplete": "email",
+              "inForm": true,
+              "advisories": []
+            },
+            {
+              "kind": "field",
+              "selector": "textarea#job",
+              "tag": "textarea",
+              "type": "textarea",
+              "name": "job",
+              "label": "The job Format, quantity and date, as far as you know them.",
+              "labelSource": "label",
+              "labelled": true,
+              "required": true,
+              "autocomplete": null,
+              "inForm": true,
+              "advisories": []
+            },
+            {
+              "kind": "button",
+              "selector": "main#main > form > button",
+              "tag": "button",
+              "type": "submit",
+              "name": null,
+              "label": "Send enquiry",
+              "labelSource": "content",
+              "labelled": true,
+              "required": false,
+              "autocomplete": null,
+              "inForm": true,
+              "advisories": []
+            }
+          ],
+          "hiddenSkipped": 0
+        }
+      ],
+      "pass": true
+    },
+    "a11y": {
+      "pagesChecked": 2,
+      "widths": [
+        1440,
+        375
+      ],
+      "tags": [
+        "wcag2a",
+        "wcag2aa",
+        "wcag21a",
+        "wcag21aa",
+        "wcag22aa",
+        "best-practice"
+      ],
+      "axeVersion": "4.14.1",
+      "counts": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "violations": [],
+      "incompleteIds": [],
+      "keyboardFlags": [],
+      "pages": [
+        {
+          "url": "http://localhost:61041/",
+          "slug": "home",
+          "width": 1440,
+          "axeVersion": "4.14.1",
+          "violations": [],
+          "incomplete": [],
+          "passes": 35,
+          "rawFile": "axe/home-1440.json",
+          "keyboard": {
+            "focusableCount": 7,
+            "stops": 7,
+            "reachedLimit": false,
+            "firstStop": {
+              "selector": "body > a.skip",
+              "name": "Skip to content"
+            },
+            "skipLinkFirst": true,
+            "flags": [],
+            "file": "axe/home-1440-taborder.json"
+          }
+        },
+        {
+          "url": "http://localhost:61041/contact.html",
+          "slug": "contact",
+          "width": 1440,
+          "axeVersion": "4.14.1",
+          "violations": [],
+          "incomplete": [],
+          "passes": 37,
+          "rawFile": "axe/contact-1440.json",
+          "keyboard": {
+            "focusableCount": 9,
+            "stops": 9,
+            "reachedLimit": false,
+            "firstStop": {
+              "selector": "body > a.skip",
+              "name": "Skip to content"
+            },
+            "skipLinkFirst": true,
+            "flags": [],
+            "file": "axe/contact-1440-taborder.json"
+          }
+        },
+        {
+          "url": "http://localhost:61041/",
+          "slug": "home",
+          "width": 375,
+          "axeVersion": "4.14.1",
+          "violations": [],
+          "incomplete": [],
+          "passes": 35,
+          "rawFile": "axe/home-375.json",
+          "keyboard": {
+            "focusableCount": 7,
+            "stops": 7,
+            "reachedLimit": false,
+            "firstStop": {
+              "selector": "body > a.skip",
+              "name": "Skip to content"
+            },
+            "skipLinkFirst": true,
+            "flags": [],
+            "file": "axe/home-375-taborder.json"
+          }
+        },
+        {
+          "url": "http://localhost:61041/contact.html",
+          "slug": "contact",
+          "width": 375,
+          "axeVersion": "4.14.1",
+          "violations": [],
+          "incomplete": [],
+          "passes": 37,
+          "rawFile": "axe/contact-375.json",
+          "keyboard": {
+            "focusableCount": 9,
+            "stops": 9,
+            "reachedLimit": false,
+            "firstStop": {
+              "selector": "body > a.skip",
+              "name": "Skip to content"
+            },
+            "skipLinkFirst": true,
+            "flags": [],
+            "file": "axe/contact-375-taborder.json"
+          }
+        }
+      ],
+      "pageErrors": [],
+      "pass": true
+    },
+    "lighthouse": {
+      "kind": "lab (Lighthouse, simulated throttling). Not field data. INP is not measurable in the lab; TBT is the proxy.",
+      "presets": [
+        "mobile",
+        "desktop"
+      ],
+      "runsPerPage": 1,
+      "results": [
+        {
+          "url": "http://localhost:61041/",
+          "slug": "home",
+          "preset": "mobile",
+          "runs": 1,
+          "aggregation": "single run",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "fcp": 752.2919999999999,
+            "lcp": 752.2919999999999,
+            "tbt": 0,
+            "cls": 0,
+            "si": 752.2919999999999
+          },
+          "thresholds": {
+            "lcpGood": true,
+            "clsGood": true
+          },
+          "failing": {
+            "performance": [
+              {
+                "id": "network-dependency-tree-insight",
+                "title": "Network dependency tree",
+                "score": 0,
+                "display": null
+              },
+              {
+                "id": "render-blocking-insight",
+                "title": "Render-blocking requests",
+                "score": 0,
+                "display": "Est savings of 140 ms"
+              }
+            ],
+            "accessibility": [],
+            "best-practices": [],
+            "seo": []
+          },
+          "warnings": [],
+          "targetsMissed": [],
+          "files": [
+            "lighthouse/home-mobile.json"
+          ],
+          "lighthouseVersion": "13.7.0",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36"
+        },
+        {
+          "url": "http://localhost:61041/",
+          "slug": "home",
+          "preset": "desktop",
+          "runs": 1,
+          "aggregation": "single run",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "fcp": 202.142,
+            "lcp": 202.142,
+            "tbt": 0,
+            "cls": 0,
+            "si": 202.142
+          },
+          "thresholds": {
+            "lcpGood": true,
+            "clsGood": true
+          },
+          "failing": {
+            "performance": [
+              {
+                "id": "network-dependency-tree-insight",
+                "title": "Network dependency tree",
+                "score": 0,
+                "display": null
+              },
+              {
+                "id": "render-blocking-insight",
+                "title": "Render-blocking requests",
+                "score": 0.5,
+                "display": null
+              }
+            ],
+            "accessibility": [],
+            "best-practices": [],
+            "seo": []
+          },
+          "warnings": [],
+          "targetsMissed": [],
+          "files": [
+            "lighthouse/home-desktop.json"
+          ],
+          "lighthouseVersion": "13.7.0",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36"
+        },
+        {
+          "url": "http://localhost:61041/contact.html",
+          "slug": "contact",
+          "preset": "mobile",
+          "runs": 1,
+          "aggregation": "single run",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "fcp": 751.392,
+            "lcp": 751.392,
+            "tbt": 0,
+            "cls": 0,
+            "si": 751.392
+          },
+          "thresholds": {
+            "lcpGood": true,
+            "clsGood": true
+          },
+          "failing": {
+            "performance": [
+              {
+                "id": "network-dependency-tree-insight",
+                "title": "Network dependency tree",
+                "score": 0,
+                "display": null
+              },
+              {
+                "id": "render-blocking-insight",
+                "title": "Render-blocking requests",
+                "score": 0,
+                "display": "Est savings of 150 ms"
+              }
+            ],
+            "accessibility": [],
+            "best-practices": [],
+            "seo": []
+          },
+          "warnings": [],
+          "targetsMissed": [],
+          "files": [
+            "lighthouse/contact-mobile.json"
+          ],
+          "lighthouseVersion": "13.7.0",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36"
+        },
+        {
+          "url": "http://localhost:61041/contact.html",
+          "slug": "contact",
+          "preset": "desktop",
+          "runs": 1,
+          "aggregation": "single run",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "fcp": 200.69,
+            "lcp": 200.69,
+            "tbt": 0,
+            "cls": 0,
+            "si": 200.69
+          },
+          "thresholds": {
+            "lcpGood": true,
+            "clsGood": true
+          },
+          "failing": {
+            "performance": [
+              {
+                "id": "network-dependency-tree-insight",
+                "title": "Network dependency tree",
+                "score": 0,
+                "display": null
+              },
+              {
+                "id": "render-blocking-insight",
+                "title": "Render-blocking requests",
+                "score": 0.5,
+                "display": null
+              }
+            ],
+            "accessibility": [],
+            "best-practices": [],
+            "seo": []
+          },
+          "warnings": [],
+          "targetsMissed": [],
+          "files": [
+            "lighthouse/contact-desktop.json"
+          ],
+          "lighthouseVersion": "13.7.0",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36"
+        }
+      ],
+      "errors": [],
+      "targets": {
+        "performance": 90,
+        "accessibility": 100,
+        "best-practices": 95,
+        "seo": 95
+      },
+      "targetsMet": true,
+      "pass": true
+    },
+    "browsers": {
+      "engines": [
+        {
+          "name": "chromium",
+          "version": "159.0.8154.6",
+          "launched": true,
+          "launchError": null,
+          "pagesChecked": 4
+        },
+        {
+          "name": "firefox",
+          "version": "159.0",
+          "launched": true,
+          "launchError": null,
+          "pagesChecked": 4
+        },
+        {
+          "name": "webkit",
+          "version": "27.2",
+          "launched": true,
+          "launchError": null,
+          "pagesChecked": 4
+        }
+      ],
+      "widths": [
+        390,
+        1440
+      ],
+      "detail": [
+        {
+          "name": "chromium",
+          "version": "159.0.8154.6",
+          "launched": true,
+          "launchError": null,
+          "pages": [
+            {
+              "url": "http://localhost:61041/",
+              "width": 390,
+              "status": 200,
+              "error": null,
+              "pageErrors": [],
+              "overflow": {
+                "viewportWidth": 390,
+                "scrollWidth": 390,
+                "exceeds": false
+              },
+              "screenshot": "browsers/home-chromium-390.png"
+            },
+            {
+              "url": "http://localhost:61041/contact.html",
+              "width": 390,
+              "status": 200,
+              "error": null,
+              "pageErrors": [],
+              "overflow": {
+                "viewportWidth": 390,
+                "scrollWidth": 390,
+                "exceeds": false
+              },
+              "screenshot": "browsers/contact-chromium-390.png"
+            },
+            {
+              "url": "http://localhost:61041/",
+              "width": 1440,
+              "status": 200,
+              "error": null,
+              "pageErrors": [],
+              "overflow": {
+                "viewportWidth": 1440,
+                "scrollWidth": 1440,
+                "exceeds": false
+              },
+              "screenshot": "browsers/home-chromium-1440.png"
+            },
+            {
+              "url": "http://localhost:61041/contact.html",
+              "width": 1440,
+              "status": 200,
+              "error": null,
+              "pageErrors": [],
+              "overflow": {
+                "viewportWidth": 1440,
+                "scrollWidth": 1440,
+                "exceeds": false
+              },
+              "screenshot": "browsers/contact-chromium-1440.png"
+            }
+          ]
+        },
+        {
+          "name": "firefox",
+          "version": "159.0",
+          "launched": true,
+          "launchError": null,
+          "pages": [
+            {
+              "url": "http://localhost:61041/",
+              "width": 390,
+              "status": 200,
+              "error": null,
+              "pageErrors": [],
+              "overflow": {
+                "viewportWidth": 390,
+                "scrollWidth": 390,
+                "exceeds": false
+              },
+              "screenshot": "browsers/home-firefox-390.png"
+            },
+            {
+              "url": "http://localhost:61041/contact.html",
+              "width": 390,
+              "status": 200,
+              "error": null,
+              "pageErrors": [],
+              "overflow": {
+                "viewportWidth": 390,
+                "scrollWidth": 390,
+                "exceeds": false
+              },
+              "screenshot": "browsers/contact-firefox-390.png"
+            },
+            {
+              "url": "http://localhost:61041/",
+              "width": 1440,
+              "status": 200,
+              "error": null,
+              "pageErrors": [],
+              "overflow": {
+                "viewportWidth": 1440,
+                "scrollWidth": 1440,
+                "exceeds": false
+              },
+              "screenshot": "browsers/home-firefox-1440.png"
+            },
+            {
+              "url": "http://localhost:61041/contact.html",
+              "width": 1440,
+              "status": 200,
+              "error": null,
+              "pageErrors": [],
+              "overflow": {
+                "viewportWidth": 1440,
+                "scrollWidth": 1440,
+                "exceeds": false
+              },
+              "screenshot": "browsers/contact-firefox-1440.png"
+            }
+          ]
+        },
+        {
+          "name": "webkit",
+          "version": "27.2",
+          "launched": true,
+          "launchError": null,
+          "pages": [
+            {
+              "url": "http://localhost:61041/",
+              "width": 390,
+              "status": 200,
+              "error": null,
+              "pageErrors": [],
+              "overflow": {
+                "viewportWidth": 390,
+                "scrollWidth": 390,
+                "exceeds": false
+              },
+              "screenshot": "browsers/home-webkit-390.png"
+            },
+            {
+              "url": "http://localhost:61041/contact.html",
+              "width": 390,
+              "status": 200,
+              "error": null,
+              "pageErrors": [],
+              "overflow": {
+                "viewportWidth": 390,
+                "scrollWidth": 390,
+                "exceeds": false
+              },
+              "screenshot": "browsers/contact-webkit-390.png"
+            },
+            {
+              "url": "http://localhost:61041/",
+              "width": 1440,
+              "status": 200,
+              "error": null,
+              "pageErrors": [],
+              "overflow": {
+                "viewportWidth": 1440,
+                "scrollWidth": 1440,
+                "exceeds": false
+              },
+              "screenshot": "browsers/home-webkit-1440.png"
+            },
+            {
+              "url": "http://localhost:61041/contact.html",
+              "width": 1440,
+              "status": 200,
+              "error": null,
+              "pageErrors": [],
+              "overflow": {
+                "viewportWidth": 1440,
+                "scrollWidth": 1440,
+                "exceeds": false
+              },
+              "screenshot": "browsers/contact-webkit-1440.png"
+            }
+          ]
+        }
+      ],
+      "problems": [],
+      "notRun": [],
+      "pass": true,
+      "note": "WebKit on Windows approximates Safari; it is not Safari."
+    }
+  }
+}

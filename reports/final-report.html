@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio build report</title>
+<style>
+:root{--bg:#ffffff;--bg2:#fafafa;--card:#f4f4f5;--text:#18181b;--muted:#5f6672;--line:rgba(24,24,27,.1);--accent:#2563eb;--ok:#15803d;--warn:#a16207}
+@media (prefers-color-scheme: dark){:root{--bg:#0b0b0c;--bg2:#111113;--card:#1a1a1d;--text:#f4f4f5;--muted:#a1a1aa;--line:rgba(244,244,245,.12);--accent:#60a5fa;--ok:#4ade80;--warn:#fbbf24}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",sans-serif;font-size:16px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:28px;font-weight:700;letter-spacing:-.02em;margin:0 0 4px}
+h2{font-size:22px;font-weight:600;letter-spacing:-.01em;margin:40px 0 8px}
+h3{font-size:17px;font-weight:600;margin:24px 0 4px}
+p{margin:8px 0}
+.sub{color:var(--muted);font-size:15px;margin:0 0 20px}
+.small{color:var(--muted);font-size:13px}
+.badge{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:999px;border:1px solid var(--line)}
+.b-ok{color:var(--ok)}.b-warn{color:var(--warn)}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
+th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:600}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(--card);padding:1px 5px;border-radius:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:16px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:16px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi b{display:block;font-size:28px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi span{font-size:13px;color:var(--muted)}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:600;font-size:15px}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line)}
+@media print{body{background:#fff;color:#000}.card,.kpi{background:#fff;border-color:#ccc}h2{page-break-before:auto}}
+</style>
+</head>
+<body>
+<main>
+<h1>The studio is built: 51 checks pass, nothing failed</h1>
+<p class="sub">Website Design Studio, final build report. Facts checked 2026-12-06. Every claim names its evidence; nothing here is asserted without a run.</p>
+
+<div class="kpis">
+<div class="kpi"><b>30</b><span>studio skills, 30 pass</span></div>
+<div class="kpi"><b>13</b><span>specialist agents defined</span></div>
+<div class="kpi"><b>51</b><span>validator checks passing</span></div>
+<div class="kpi"><b>0</b><span>failed checks</span></div>
+</div>
+
+<p>State at writing: <code>node tools/studio/validate-studio.mjs</code> prints 51 pass, 0 fail, 0 to do. <code>node tools/studio/validate-skills.mjs</code> prints 31 of 31 skills pass (30 studio plus the workflow). Git holds 40 checkpoint commits, working tree clean, no remote configured, no secret file tracked.</p>
+
+<h2>The 15 items of the mission, one by one</h2>
+
+<h3>1. Folder structure</h3>
+<p class="small">Created, complete.</p>
+<p><code>projects/</code> (with <code>README.md</code> and a tested <code>_template/</code> skeleton), <code>references/</code> (12 category folders plus <code>_template/</code>), <code>design-knowledge/</code>, <code>assets/</code>, <code>reports/</code>, <code>tools/qa/</code>, <code>tools/studio/</code>, <code>.claude/skills/</code>, <code>.claude/agents/</code>, <code>.claude/rules/</code>, <code>.claude/settings.json</code>, <code>.mcp.json</code>, <code>.gitignore</code>, <code>.gitattributes</code>, plus <code>CLAUDE.md</code>, <code>README.md</code>, <code>PROGRESS.md</code>, <code>NEXT-SESSION.md</code>, <code>DECISIONS.md</code>. The studio lives at <code>C:\Users\user\Website_Design_Studio</code>; the path <code>C:\Website-Design-Studio</code> from the mission brief does not exist (decision 1).</p>
+
+<h3>2. Skills created</h3>
+<p class="small">30 written, 30 pass the authoring standard.</p>
+<p>Each has metadata, a scope, a step method, worked examples with real numbers, a verification checklist and reference files. Skills with measurable output used real script runs for their examples: typography-mastery's clamps are output of <code>fluid-scale.mjs</code>; colour-theory's contrast pairs (14.27, 7.43 and the dark-mode 14.72, 8.61, 6.36) are <code>contrast.mjs</code> runs. Standard: <code>tools/studio/SKILL-AUTHORING.md</code>, checked by <code>validate-skills.mjs</code>.</p>
+
+<h3>3. Public skills installed</h3>
+<table>
+<tr><th>System</th><th>Version</th><th class="num">Skills</th><th>Verified</th></tr>
+<tr><td>Anthropic frontend-design</td><td>plugin 1.1.1</td><td class="num">1</td><td>listed in a fresh session</td></tr>
+<tr><td>UI UX Pro Max</td><td>2.15.0</td><td class="num">1</td><td>listed, search script run</td></tr>
+<tr><td>Vercel web-design-guidelines</td><td>1.1.0</td><td class="num">1</td><td>listed</td></tr>
+<tr><td>Impeccable (Paul Bakaus)</td><td>4.13.2</td><td class="num">1</td><td>engine probe printed 0.1.36</td></tr>
+<tr><td>Taste Skill (Leon Lin)</td><td>2.5.1</td><td class="num">1</td><td>gate and checker run on the fixture</td></tr>
+<tr><td>Emil Kowalski</td><td>commit f2a50de</td><td class="num">19</td><td>fix-layout-shift run: 0 shifts</td></tr>
+</table>
+<p class="small">A fresh session listed 68 skills with none expected missing. Conflicts resolved by <code>.claude/rules/skill-precedence.md</code>. <code>skills-lock.json</code> records all 21 with source commits.</p>
+
+<h3>4. Agents created</h3>
+<p class="small">13 defined, checked by the validator.</p>
+<p>Creative Director (senior lead), UX Researcher, Brand Strategist, Art Director, UI/UX Designer, Figma Specialist, Frontend Architect, Frontend Developer, Motion Designer, Visual Designer, Design Critic, QA Engineer, Accessibility and SEO Specialist. All in <code>.claude/agents/</code>: every agent blocks Gmail, Calendar, Drive and Upwork; only Creative Director, Figma Specialist and UI/UX Designer can reach Figma; public skills assigned per role (decisions 8 to 10). The five <code>impeccable-*</code> files are that skill's internals, not team members.</p>
+
+<h3>5. Room configuration</h3>
+<p><span class="badge b-warn">Not done, by design</span> Bloks has two agents today (Creative Director, Nova) and no rooms. The room "Website Design Team" and the 12 hires are a Bloks-side action, planned after the skills existed (decision 23). Hiring needs the owner's approval and takes minutes; it is the natural next step after this report.</p>
+
+<h3>6. Figma connection</h3>
+<p><span class="badge b-warn">Signed in, one test pending</span> The connector answered <code>whoami</code> on 2026-12-06: one Student-plan team with a Full seat, one Starter team with a View seat. Read-only Figma tools are pre-approved; write tools are on the ask list. The file-context read (<code>get_design_context</code>) is untested because it needs a file link from the owner. The studio does not claim it works until that test runs.</p>
+
+<h3>7. Playwright connection</h3>
+<p><span class="badge b-ok">Working</span> Registered at project level, headless and isolated. It listed 25 tools, opened the fixture home page and was driven through a real scenario with no prompt (2026-12-06). Evidence: <code>reports/mcp/20261205-174958/smoke.md</code>, <code>reports/mcp/claude-code-e2e-20261205.md</code>.</p>
+
+<h3>8. Chrome DevTools connection</h3>
+<p><span class="badge b-ok">Working</span> Registered at project level with usage statistics and CrUX lookups off. It listed 33 tools and opened the fixture contact page live in a Bloks session. Two steps failed on first run (typing through Playwright MCP, a phone-width resize through DevTools MCP); both were diagnosed and re-run rather than papered over.</p>
+
+<h3>9. Browser testing results</h3>
+<p><span class="badge b-ok">Operational</span> The QA self-test scored 35 of 35: the good fixture passes every check, the bad fixture is caught on every planted defect. Evidence: <code>reports/qa/selftest/20261205-1743/selftest.md</code>. The toolkit runs six widths (375, 390, 768, 1024, 1440, 1920), axe, Lighthouse, three engines, console, links, forms and visual diff: <code>node tools/qa/run-qa.mjs --url &lt;url&gt; --project &lt;slug&gt;</code>.</p>
+
+<h3>10. Design knowledge documents</h3>
+<p class="small">15 of 15 written, plus the index.</p>
+<p>Principles, visual hierarchy, typography, colour, spacing, grids, layout composition, responsive, UX research, conversion, accessibility, animation, photography, performance, SEO. Every claim labelled <code>[established]</code>, <code>[convention]</code> or <code>[studio opinion]</code>. Indexed in <code>design-knowledge/README.md</code>.</p>
+
+<h3>11. Workflow availability</h3>
+<p class="small">Available and tested.</p>
+<p>The <code>design-website</code> skill runs all thirteen phases, one gate at a time, with owners and evidence per phase (<code>references/phase-map.md</code>, <code>references/gate-forms.md</code>). Projects start with <code>node tools/studio/new-project.mjs &lt;slug&gt; --name "&lt;name&gt;"</code>: tested with a throwaway slug (folders created, board filled, overwrite refused, invalid slug rejected, throwaway deleted).</p>
+
+<h3>12. Missing authentication and permissions</h3>
+<p>One item: the owner has not yet accepted the folder trust dialog, so Claude Code ignores the project's 76 allow rules until then (deny, ask, env and skills already apply). It takes about a minute: open a terminal in the studio folder, run <code>claude</code>, answer yes, approve the two MCP servers, exit. New Bloks hires starting in "Ask first" is the reason this matters.</p>
+
+<h3>13. Failed installations, and why</h3>
+<table>
+<tr><th>Item</th><th>Status</th><th>Reason</th></tr>
+<tr><td>Emil Kowalski's <code>animate-expo</code>, <code>write-swift</code></td><td>Installed 2026-12-06</td><td>Initially left out as native-only; the owner later put them in scope (decision 24). Used only when a brief includes a React Native, Expo or Swift surface</td></tr>
+<tr><td>UI UX Pro Max's six bundled siblings</td><td>Switched off</td><td>Deliberate: avoid duplicate and lower-grade skills</td></tr>
+<tr><td>Impeccable design hook</td><td>Off</td><td>Recommended off (decision 10); validator confirms no hooks</td></tr>
+<tr><td>ffmpeg</td><td>Installed 2026-12-06 (winget, user scope, 9.1-full)</td><td>Owner approved; video and WebP tooling for QA (fix-layout-shift compare) now available in new shells</td></tr>
+<tr><td>Taste Skill's older style skills</td><td>Not installed</td><td>Moved to other repositories upstream</td></tr>
+</table>
+<p class="small">No silent skips: every intentional omission is recorded in <code>PROGRESS.md</code> and <code>DECISIONS.md</code>.</p>
+
+<h3>14. What needs your hand</h3>
+<ol>
+<li>Trust the folder once (the minute of steps in item 12).</li>
+<li>A Figma file link, or approval to create a scratch file, for the file-context test.</li>
+<li>Approval to hire the 12 Bloks roles and open the room.</li>
+<li>Optional: remove the old Impeccable 4.5.0 copy synced from the Claude account (claude.ai skills settings).</li>
+<li>Optional: install ffmpeg.</li>
+</ol>
+
+<h3>15. Demonstration task</h3>
+<div class="card">
+<p><b>Saltmarsh House, a fictional coastal boutique hotel.</b> The full pipeline on one small site:</p>
+<p>1. <code>node tools/studio/new-project.mjs saltmarsh-house --name "Saltmarsh House"</code><br>
+2. Run the <code>design-website</code> workflow: a one-page brief, three competitor teardowns from the reference library, two concept territories, one chosen, the design system (type, colour with a real contrast matrix, motion), wireframes at six widths, a one-page build served by <code>node tools/qa/serve.mjs</code>, then the full QA run at all six widths with axe and Lighthouse, one critique round, the fixes, and the handoff report.<br>
+3. Everything lands in <code>projects/saltmarsh-house/</code> with the gate trail in <code>PROJECT.md</code>.</p>
+<p class="small">Budget: one focused session. It exercises every system in this report end to end.</p>
+</div>
+
+<h2>What the checks cannot see</h2>
+<p>Folder trust is a dialog only the owner can answer; Bloks room and approval modes live in Bloks, not in these files; the owner's Claude account also syncs an older Impeccable copy only they can remove. The validator says so instead of guessing.</p>
+
+<footer>
+<p class="small">Sources: <code>PROGRESS.md</code> (session log with evidence), <code>DECISIONS.md</code> (23 numbered decisions), <code>reports/studio/</code> (saved validator runs), <code>reports/qa/</code> and <code>reports/mcp/</code> (tool test evidence). Run the two validators any time; they change nothing.</p>
+</footer>
+</main>
+</body>
+</html>
